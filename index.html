@@ -1985,7 +1985,9 @@
     let answers = new Array(QUESTIONS.length).fill(null);
     let userNickname = "探索者";
     let userRating = "";
-    let latestSummaryBase = "";
+    let latestTeenSummary = "";
+    let latestParentMemo = "";
+    let currentResultTab = "teen";
     let computedState = null;
     let selectedPairIdx = 0;
 
@@ -2544,16 +2546,68 @@
         <li><strong>把角色卡当平等聊天道具</strong>：不要拿家长版结果去教育孩子，而是轻松问一句：“你觉得这张【${arch.name}】卡片，哪一条说得最准，哪一条纯属瞎猜？”</li>
       `;
 
-      latestSummaryBase = [
-        `【${userNickname}的未来角色原型卡】`,
-        `当前角色原型：${arch.name}（${comboNameText}）`,
-        unlockedPairs.length > 1 ? `并列解锁原型：${unlockedPairs.map(p => ARCHETYPES[p.key].name).join(" / ")}` : `待解锁潜力槽：${DIMS[thirdDim].name}`,
+      // Plain-text helper for clean clipboard copy
+      const stripHtml = (str) => str.replace(/<[^>]+>/g, "");
+
+      // Teen summary (clean, share-friendly, no parent diagnostics leaked)
+      latestTeenSummary = [
+        `【${userNickname}的未来角色原型卡 · 人生隐藏剧本】`,
+        `角色原型：${arch.name}（${comboNameText}）`,
+        unlockedPairs.length > 1
+          ? `并列解锁原型：${unlockedPairs.map(p => ARCHETYPES[p.key].name).join(" / ")}`
+          : `待解锁潜力槽：${DIMS[thirdDim].name}`,
         `超能力：${arch.power}`,
         `初高中近景舞台：${arch.nearStages.join(" / ")}`,
-        `未来酷领域：${arch.coolFields.join(" / ")}`,
-        `---`,
-        `【家长版速览】掌控权 ${autonomyBat}% / 自信底气 ${competenceBat}% / 情绪安全感 ${relatednessBat}% / 身心续航 ${energyBat}% | 节奏建议：${paceBadgeText} | 核心点火器：${primaryMotiv.name}`
+        `未来酷领域：${arch.coolFields.join(" / ")}`
       ].join("\n");
+
+      // Full Parent Memo (detailed actionable reminder for WeChat Favorites / Notes)
+      const parentTransLines = activeStrengths.map((dim, idx) => {
+        const tag = idx === 0 ? "核心天赋" : (idx >= 2 && rawScores[dim] === rawScores[ranked[1]]) ? "并列核心" : "协同天赋";
+        return `  - [${tag}] ${DIMS[dim].name}（${rawScores[dim]}票）：常被误解为「${DIMS[dim].shadowFrom}」→ 底层潜能是「${DIMS[dim].shadowTo}」`;
+      });
+
+      const parentActionLines = [
+        `  1. 自驱点火（${primaryMotiv.name}）：${primaryMotiv.actions[0]}`,
+        `  2. 自驱点火（${primaryMotiv.name}）：${primaryMotiv.actions[1]}`,
+        `  3. 专属暗中搭台（${arch.name}）：${arch.parentStage}`,
+        ...activeStrengths.map((dim, idx) => `  ${idx + 4}. 资源搭台（${DIMS[dim].name}）：${DIMS[dim].parentTry}`)
+      ];
+
+      latestParentMemo = [
+        `════════════════════════════`,
+        `📋 【${userNickname} · 家长版完整沟通与激励备忘录】`,
+        `════════════════════════════`,
+        ``,
+        `【一页纸核心诊断】`,
+        `• 角色原型：${arch.name}（${comboNameText}）${unlockedPairs.length > 1 ? ` | 并列：${unlockedPairs.map(p => ARCHETYPES[p.key].name).join(" / ")}` : ""}`,
+        `• 油门节奏：${paceBadgeText}（${paceTitle}）`,
+        `• 自驱引擎：${primaryMotiv.name}（${primaryMotiv.short}）`,
+        ``,
+        `【1. 当下 4 维状态电池】`,
+        `• 🎛️ 掌控权电量：${autonomyBat}%`,
+        `• 🏆 自信底气电量：${competenceBat}%`,
+        `• 💛 情绪安全感电量：${relatednessBat}%`,
+        `• 🔋 身心续航电量：${energyBat}%`,
+        `• 节奏说明：${paceBody}`,
+        ``,
+        `【2. 自驱引擎详解与雷区】`,
+        `• 底层逻辑：${primaryMotiv.desc}`,
+        `• 日常表现：${primaryMotiv.dailySign}`,
+        antiRedline ? `• ⚠️ 一秒熄火红线：${antiRedline}` : "",
+        ``,
+        `【3. 天赋翻译对照（槽点 → 潜能）】`,
+        ...parentTransLines,
+        ``,
+        `【4. 今晚避雷禁用句（尽量少说）】`,
+        ...personalizedAvoid.map((s, i) => `  ${i + 1}. ${stripHtml(s)}`),
+        ``,
+        `【5. 今晚教练式点亮提问（可直接照念）】`,
+        ...personalizedAsk.map((s, i) => `  ${i + 1}. ${stripHtml(s)}`),
+        ``,
+        `【6. 接下来怎么激励与暗中搭台】`,
+        ...parentActionLines
+      ].filter(line => line !== "").join("\n");
     }
 
     function renderRadar(scores) {
@@ -2601,11 +2655,15 @@
     }
 
     function switchResultTab(tab) {
+      currentResultTab = tab;
       const isTeen = tab === "teen";
       document.getElementById("tab-teen").classList.toggle("active", isTeen);
       document.getElementById("tab-parent").classList.toggle("active", !isTeen);
       document.getElementById("view-teen").classList.toggle("hidden", !isTeen);
       document.getElementById("view-parent").classList.toggle("hidden", isTeen);
+      document.getElementById("btn-copy").textContent = isTeen
+        ? "📋 复制角色卡摘要"
+        : "📋 复制完整家长备忘录";
     }
 
     document.getElementById("tab-teen").addEventListener("click", () => switchResultTab("teen"));
@@ -2633,12 +2691,13 @@
     });
 
     document.getElementById("btn-copy").addEventListener("click", async () => {
+      const baseText = currentResultTab === "parent" ? latestParentMemo : latestTeenSummary;
       const fullText = userRating
-        ? `${latestSummaryBase}\n孩子对准度的评价：${userRating}`
-        : latestSummaryBase;
+        ? `${baseText}\n孩子对准度的评价：${userRating}`
+        : baseText;
       try {
         await navigator.clipboard.writeText(fullText);
-        showToast("已复制结果摘要到剪贴板");
+        showToast(currentResultTab === "parent" ? "已复制完整家长备忘录（可粘进微信收藏/备忘录）" : "已复制角色卡摘要");
       } catch {
         showToast("复制失败，可直接截图保存");
       }
