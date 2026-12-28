@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人生隐藏剧本 · 3 分钟解锁你的未来角色卡</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE8;
+      --ink: #1C1F26;
+      --ink-muted: #5A6070;
+      --ink-light: #8A90A0;
+      --border: #E8E2D8;
+      --primary: #2D5BFF;
+      --primary-soft: #EEF2FF;
+      --accent-warm: #E86A33;
+      --accent-teal: #0F8B78;
+      --accent-gold: #D98A16;
+      --accent-rose: #D9466E;
+      --accent-slate: #4B5B78;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 12px 34px rgba(28, 31, 38, 0.06);
+      --shadow-soft: 0 4px 14px rgba(28, 31, 38, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#E5DED2 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      letter-spacing: 0.2px;
+    }
+
+    .pill.accent {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Welcome */
+    .hero-card {
+      padding: 32px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 91, 255, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 16px 0 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .feature-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .feature-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .feature-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #FFFEFC;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(28, 31, 38, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: #2C313D;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+
+    .btn-secondary:hover {
+      background: #EAE4DA;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--ink-light);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* Quiz screen */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .back-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2D5BFF, #0F8B78);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .part-banner {
+      background: #FFF7ED;
+      border: 1px solid #FDE2C4;
+      color: #9A4A12;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: #FFFEFC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .option-btn:hover {
+      border-color: #B8C4F2;
+      background: #F8FAFF;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(45, 91, 255, 0.14);
+    }
+
+    .opt-tag {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .opt-tag {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Result tabs */
+    .mode-switch {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(243, 239, 232, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(28, 31, 38, 0.06);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Hero Archetype Card */
+    .archetype-card {
+      background: linear-gradient(135deg, #1E2433 0%, #2C3652 55%, #1E3A5F 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .archetype-card::after {
+      content: "";
+      position: absolute;
+      bottom: -50px;
+      right: -40px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 179, 237, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .archetype-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 12px;
+    }
+
+    .combo-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .archetype-name {
+      font-size: 30px;
+      font-weight: 850;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .archetype-power {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .slot-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .slot-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .slot-val {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #FFFFFF;
+    }
+
+    /* Tied-archetype switcher bar (Option B) */
+    .tie-switcher {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tie-switcher-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .tie-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tie-pill {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tie-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tie-pill.active {
+      background: #FFFFFF;
+      color: #1E2433;
+      border-color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Section titles */
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Radar chart */
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dim-bars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+
+    .dim-bar-item {
+      font-size: 12.5px;
+    }
+
+    .dim-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dim-bar-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .score-note {
+      width: 100%;
+      background: #F6F8FC;
+      border: 1px solid #E2E8F5;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .score-note strong {
+      color: var(--ink);
+    }
+    .evidence-card {
+      background: #FFFEFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .evidence-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .evidence-step {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+    }
+
+    .evidence-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .evidence-step::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .evidence-step.clue::before { background: var(--primary); }
+    .evidence-step.misread::before { background: #E86A33; }
+    .evidence-step.power::before { background: #0F8B78; }
+
+    .step-k {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .clue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .clue-chip {
+      font-size: 12px;
+      background: var(--primary-soft);
+      color: #2643B3;
+      padding: 3px 9px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    .power-highlight {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Near-term vs Future stage ladder (v1.2) */
+    .stage-block {
+      margin-bottom: 16px;
+    }
+
+    .stage-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .field-tag {
+      background: #F4F6FF;
+      border: 1px solid #D9E2FF;
+      color: #243C99;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 12px;
+    }
+
+    .field-tag.near {
+      background: #FFF6EE;
+      border: 1px solid #F9D9BC;
+      color: #9A4A12;
+    }
+
+    /* Bottom parent CTA bridge (v1.2) */
+    .parent-bridge-card {
+      background: linear-gradient(135deg, #EEF4FF 0%, #F5F1FF 100%);
+      border: 1.5px solid #CEDCFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .parent-bridge-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1E3A8A;
+    }
+
+    .parent-bridge-desc {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .btn-bridge {
+      background: #2D5BFF;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 16px rgba(45, 91, 255, 0.22);
+    }
+
+    .btn-bridge:hover {
+      background: #1F49E0;
+    }
+
+    .dim-demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dim-demo-item {
+      background: #FFFEFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+
+    .dim-demo-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dim-demo-row {
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .dim-demo-row strong {
+      color: var(--ink);
+    }
+
+    .egg-box {
+      background: #F8FAF9;
+      border: 1px dashed #B5DDD2;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .egg-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .egg-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-teal);
+      margin-bottom: 3px;
+    }
+
+    /* Reverse rating bar (v1.1) */
+    .rate-card {
+      background: #FFFEFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .rate-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .rate-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rate-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .rate-btn:hover {
+      border-color: #B8C4F2;
+    }
+
+    .rate-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .rate-reply {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: left;
+      display: none;
+    }
+
+    /* Generic info box */
+    .flip-box {
+      background: #FFF9F2;
+      border: 1px solid #F6E0C5;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .flip-from {
+      font-size: 13px;
+      color: #8C5630;
+      margin-bottom: 4px;
+    }
+
+    .flip-to {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Parent View Executive Summary & Section Dividers */
+    .parent-exec-card {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 20px 20px 18px;
+    }
+
+    .exec-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exec-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .exec-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .exec-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .exec-oneliner {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.5;
+    }
+
+    .chapter-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.6px;
+    }
+
+    .chapter-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .beta-bar {
+      background: #EEF6FF;
+      border: 1px solid #CFE3FF;
+      color: #1D4E89;
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .alert-burnout {
+      background: #FFF1F2;
+      border: 1px solid #FECDD3;
+      color: #9F1239;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .alert-burnout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .battery-row {
+      margin-bottom: 14px;
+    }
+
+    .battery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .battery-track {
+      height: 11px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .battery-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .battery-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .script-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .script-box {
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      font-size: 13.5px;
+    }
+
+    .script-box.avoid {
+      background: #FFF5F5;
+      border: 1px solid #FAD4D4;
+    }
+
+    .script-box.ask {
+      background: #F1FAF7;
+      border: 1px solid #C2E9DC;
+    }
+
+    .script-box h4 {
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .script-box ul {
+      padding-left: 18px;
+    }
+
+    .script-box li {
+      margin-bottom: 6px;
+    }
+
+    .action-list {
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .action-list li {
+      margin-bottom: 8px;
+    }
+
+    /* v1.4 3-step Motivation Playbook */
+    .playbook-step {
+      background: #FFFEFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      margin-bottom: 10px;
+    }
+
+    .playbook-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .pb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pb-step-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    .pb-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pb-badge.red { background: #FFE4E6; color: #BE123C; }
+    .pb-badge.amber { background: #FEF3C7; color: #B45309; }
+    .pb-badge.green { background: #DCFCE7; color: #15803D; }
+    .pb-badge.blue { background: #E0E7FF; color: #1D4ED8; }
+
+    .pb-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .pb-body {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .pb-redline {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #FFF5F5;
+      border: 1px solid #FAD4D4;
+      color: #9F1239;
+      font-size: 12.5px;
+    }
+
+    .pb-actions {
+      margin-top: 6px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .pb-actions li {
+      margin-bottom: 6px;
+    }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- SCREEN 1: WELCOME -->
+    <section id="screen-welcome" class="screen active">
+      <div class="card hero-card">
+        <span class="pill accent">⚡ 隐藏副本 · 未来角色档案库</span>
+        <h1 class="hero-title">如果人生是开放世界，<br />你会拿什么隐藏剧本？</h1>
+        <p class="hero-sub">
+          没有标准答案，凭第一直觉闯过 24 个趣味关卡与日常小情境，测出连你自己都没注意到的隐藏天赋和专属未来角色卡。
+        </p>
+
+        <div class="feature-row">
+          <div class="feature-box">
+            <div class="feature-num">24 幕</div>
+            <div class="feature-label">直觉小情境</div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-num">15 种</div>
+            <div class="feature-label">隐藏角色原型</div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-num">3 分钟</div>
+            <div class="feature-label">解锁你的底牌</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="nickname">先给自己起个代号吧（会印在你的角色卡上，可不填）</label>
+          <input id="nickname" class="text-input" type="text" maxlength="14" placeholder="比如：小满 / 宇宙漫游者" />
+        </div>
+
+        <button id="btn-start" class="btn btn-primary">进入副本，抽取角色卡 →</button>
+        <p class="disclaimer">
+          仅在本地浏览器生成结果，不上传任何隐私数据 · 仅供自我探索与趣味参考
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-top">
+        <button id="btn-prev" class="back-btn">← 上一题</button>
+        <span id="quiz-progress-label" class="pill">第一幕 · 优势通道 1 / 20</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 5%;"></div>
+      </div>
+
+      <div id="part-banner" class="part-banner">
+        ⚡ 进入第二幕：能量与通关模式（没有标准答案，按第一直觉选就行）
+      </div>
+
+      <div class="card">
+        <div id="q-number" class="q-number">QUESTION 01</div>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="options-list" class="options-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="mode-switch">
+        <button id="tab-teen" class="mode-btn active">✨ 青少年版 · 角色卡</button>
+        <button id="tab-parent" class="mode-btn">🔑 家长版 · 沟通指南</button>
+      </div>
+
+      <!-- TEEN VIEW -->
+      <div id="view-teen">
+        <div class="card archetype-card">
+          <div class="archetype-meta">
+            <span id="res-user-title">探索者的未来角色卡</span>
+            <span id="res-combo-badge" class="combo-badge">I × A</span>
+          </div>
+          <div id="res-archetype-name" class="archetype-name">脑洞解码师</div>
+          <p id="res-archetype-power" class="archetype-power"></p>
+          <div class="slot-row">
+            <div class="slot-item">
+              <div class="slot-label">主激活天赋</div>
+              <div id="slot-top1" class="slot-val">-</div>
+            </div>
+            <div class="slot-item">
+              <div class="slot-label">协同副天赋</div>
+              <div id="slot-top2" class="slot-val">-</div>
+            </div>
+            <div class="slot-item">
+              <div id="slot-top3-label" class="slot-label">待解锁潜力槽</div>
+              <div id="slot-top3" class="slot-val">-</div>
+            </div>
+          </div>
+          <div id="tie-switcher" class="tie-switcher hidden">
+            <div id="tie-switcher-label" class="tie-switcher-label"></div>
+            <div id="tie-pills" class="tie-pills"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">🧭 你的 6 维优势地形图</div>
+          <p class="sec-desc">12 道情境题共 12 张直觉选票（单项平均 2 票，3 票以上即清晰偏好，4 票以上为显著主优势）：</p>
+          <div class="radar-wrap">
+            <svg id="radar-svg" viewBox="0 0 300 260" width="280" height="242" aria-label="6维优势雷达图"></svg>
+            <div id="dim-bars" class="dim-bars"></div>
+            <div id="score-reassurance" class="score-note"></div>
+          </div>
+        </div>
+
+        <!-- v1.1 Evidence-Backed Shadow Superpowers -->
+        <div class="card">
+          <div class="sec-title">🔍 凭什么说你有这些隐藏超能力？（答题证据链）</div>
+          <p class="sec-desc">不是空口夸你——下面直接对照你刚才亲手选出的直觉线索，看看你的本能怎么被误解，又藏着什么底牌：</p>
+          <div id="evidence-list"></div>
+        </div>
+
+        <!-- Near-term Campus Stages + Future Fields + Curiosity Easter Eggs -->
+        <div class="card">
+          <div id="stage-card-title" class="sec-title">🌌 你的天赋舞台：从现在到未来</div>
+          <p id="stage-card-desc" class="sec-desc">不用等到长大——下面先看你在初高中阶段就能摸得着的小舞台，再看这套天赋往远处能长成什么酷角色：</p>
+
+          <div class="stage-block">
+            <div id="near-stage-label" class="stage-label">🎯 初高中现在就能试的近景舞台</div>
+            <div id="near-stages" class="field-tags"></div>
+          </div>
+
+          <div class="stage-block">
+            <div id="future-stage-label" class="stage-label">🚀 未来对应的真实酷领域（远景视野）</div>
+            <div id="cool-fields" class="field-tags"></div>
+          </div>
+
+          <div id="bonus-stage-block" class="stage-block hidden">
+            <div id="bonus-stage-label" class="stage-label">⚡ 并列核心天赋专属舞台</div>
+            <div id="dim-demo-list" class="dim-demo-list"></div>
+          </div>
+
+          <div class="sec-title" style="margin-top: 10px;">🎁 无聊时顺手玩玩的小彩蛋</div>
+          <p class="sec-desc">不是任务、不用打卡、没有截止时间，全跳过也完全 OK——只是哪天刚好闲着可以顺手试试的灵感：</p>
+          <div id="easter-eggs"></div>
+        </div>
+
+        <!-- v1.1 Reverse Accuracy Feedback -->
+        <div class="rate-card">
+          <div class="rate-title">裁判权交给你：你觉得这张角色卡说得准吗？</div>
+          <div class="rate-btns">
+            <button class="rate-btn" data-rate="太准了">🎯 太准了</button>
+            <button class="rate-btn" data-rate="有点像">👀 有点像</button>
+            <button class="rate-btn" data-rate="猜偏了">🤨 猜偏了</button>
+          </div>
+          <div id="rate-reply" class="rate-reply"></div>
+        </div>
+
+        <!-- v1.2 Bottom Entry to Parent View -->
+        <div class="parent-bridge-card">
+          <div class="parent-bridge-title">🔑 想看看「家长版」怎么解读这份结果？</div>
+          <div class="parent-bridge-desc">内测模式已开放直看：包含 3 维心理能量电池、日常摩擦点翻译，以及 3 句沟通避雷与教练式提问卡。</div>
+          <button id="btn-go-parent" class="btn btn-bridge">查看家长版沟通指南 →</button>
+        </div>
+      </div>
+
+      <!-- PARENT VIEW (Top-down Storyline: Exec Summary -> 3-Part Diagnosis -> 2-Part Action Prescription) -->
+      <div id="view-parent" class="hidden">
+        <div class="beta-bar">
+          🧪 <strong>内测模式已直开</strong> · 底层基座：Holland RIASEC 职业兴趣 × SDT 自我决定理论 × 动机调节定向（非临床心理诊断量表）
+        </div>
+
+        <div id="burnout-banner" class="alert-burnout hidden">
+          <strong>⚠️ 优先充电预警：检测到较高的精力耗竭信号</strong>
+          <span id="burnout-desc"></span>
+        </div>
+
+        <!-- 0. Executive Summary -->
+        <div class="card parent-exec-card">
+          <div class="exec-kicker">📋 家长一页纸核心诊断（5 秒看懂全局）</div>
+          <div class="exec-grid">
+            <div class="exec-box">
+              <div class="exec-label">1. 当下油门建议</div>
+              <div id="exec-pace" class="exec-val">-</div>
+            </div>
+            <div class="exec-box">
+              <div class="exec-label">2. 自驱引擎类型</div>
+              <div id="exec-motiv" class="exec-val">-</div>
+            </div>
+            <div class="exec-box">
+              <div class="exec-label">3. 核心优势原型</div>
+              <div id="exec-arch" class="exec-val">-</div>
+            </div>
+          </div>
+          <div id="exec-oneliner" class="exec-oneliner"></div>
+        </div>
+
+        <!-- PART 1: DIAGNOSIS -->
+        <div class="chapter-divider">第一部分 · 先读懂孩子（三维诊断）</div>
+
+        <div class="card">
+          <div class="sec-title">🔋 诊断一：当下 4 维状态电池（决定“油门踩多大”）</div>
+          <p class="sec-desc">前 3 格看心理需求（掌控权 / 自信底气 / 情绪安全感），第 4 格纯看现实疲惫度（身心续航），四者互不混淆：</p>
+          <div id="battery-container"></div>
+          <div id="mindset-summary" class="flip-box" style="margin-top: 12px; margin-bottom: 0;"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">⚡ 诊断二：孩子的自驱引擎类型（决定“吃哪一套激励”）</div>
+          <p class="sec-desc">同样是“推孩子一把”，不同自驱引擎的孩子吃法完全相反——先看懂 TA 的发动机长什么样：</p>
+          <div id="motiv-diagnosis"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">🔍 诊断三：天赋翻译对照表（把日常槽点翻回隐藏潜能）</div>
+          <p class="sec-desc">结合孩子在测评中的真实选择倾向，看看平时让你头疼的行为背后藏着什么底牌：</p>
+          <div id="parent-translation"></div>
+        </div>
+
+        <!-- PART 2: PRESCRIPTION -->
+        <div class="chapter-divider">第二部分 · 照着怎么行动（两步处方）</div>
+
+        <div class="card">
+          <div class="sec-title">💬 处方一（今晚怎么说）：三维定制避雷 &amp; 点亮提问卡</div>
+          <p id="comm-focus-desc" class="sec-desc"></p>
+          <div class="script-grid">
+            <div class="script-box avoid">
+              <h4>🚫 最容易瞬间掐灭内驱力的 3 句话</h4>
+              <ul id="avoid-list"></ul>
+            </div>
+            <div class="script-box ask">
+              <h4>✅ 今晚可以直接照念的 3 句教练式提问</h4>
+              <ul id="ask-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">🚀 处方二（明天到未来 1 年）：专属激励与暗中搭台清单</div>
+          <p class="sec-desc">基于孩子当前的「油门节奏 × 自驱引擎 × 核心天赋」合成，不给孩子派作业，而是由家长精准点燃与搭台：</p>
+          <ul id="family-actions" class="action-list"></ul>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <button id="btn-go-teen" class="btn btn-secondary">← 返回查看青少年版角色卡</button>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="btn-copy" class="btn btn-secondary">📋 复制结果摘要</button>
+        <button id="btn-restart" class="btn btn-secondary">↻ 重新测试</button>
+      </div>
+      <p class="disclaimer">
+        提示：可直接截图保存“未来角色卡”。本测评仅作自我探索与亲子沟通参考，不替代专业心理评估。
+      </p>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    const DIMS = {
+      R: {
+        name: "实干建造力",
+        short: "实干 R",
+        color: "#E86A33",
+        shadowFrom: "听纯理论容易走神、坐不住，总想动手摸一摸或直接上手试",
+        shadowTo: "高具象实操直觉：你是“在做中学”的高手，能把别人停在嘴上的事真正做出来",
+        nearDemo: "创客/机器人社团、物理化学实验主操手、动手改造书桌或拼装实用小工具",
+        futureDemo: "智能硬件与机器人工程、工业/建筑原型设计、独立极客创客",
+        parentTry: "多给真实动手舞台（修/装家居设备、做顿创意菜、搭建简易模型/硬件、户外实操），少要求干坐着死背。",
+        parentAvoid: "“别整天瞎折腾那些没用的小玩意儿，坐下来安安静静背书！”（直接否定 TA 最核心的实操学习通道）",
+        parentAsk: "“这件挺麻烦的事，如果交给你直接动手改造或实操，你第一步最想先从哪块下手？”"
+      },
+      I: {
+        name: "探索解码力",
+        short: "探索 I",
+        color: "#2D5BFF",
+        shadowFrom: "总爱追问“为什么非得这样”、爱挑规则漏洞，常被误认为“爱抬杠”",
+        shadowTo: "稀缺的底层逻辑与批判性思维：你不盲从表面答案，天生擅长发现系统里的真问题",
+        nearDemo: "跨学科趣味小课题、数理/推理社团、用数据和逻辑做热搜打假或错题漏洞分析",
+        futureDemo: "AI 算法与数据科学、战略研究/咨询、深度科普与硬核科研",
+        parentTry: "聊新闻或日常争议时，故意请 TA 当“侦探”帮忙查证真伪或拆解底层逻辑，尊重 TA 追根究底的节奏。",
+        parentAvoid: "“哪来那么多为什么？别跟我抬杠，按标准答案记住就行了！”（一巴掌拍灭 TA 最宝贵的深度思考欲）",
+        parentAsk: "“关于这件事，你有没有发现什么别人没注意到的漏洞，或者你觉得它背后真正的规律是什么？”"
+      },
+      A: {
+        name: "创意表达力",
+        short: "创意 A",
+        color: "#D9466E",
+        shadowFrom: "脑子爱跑偏发呆、讨厌千篇一律的标准模板，情绪和审美敏感",
+        shadowTo: "高发散联想与原创表达力：你能看见别人看不见的细节，是 AI 时代最难被替代的审美与故事感",
+        nearDemo: "校园海报/板报视觉主创、手绘短漫/随笔/剪辑混剪、用 AI 共创原创角色与世界观",
+        futureDemo: "游戏叙事与视觉设计、独立编剧/动画导演、AI 创意产品与品牌策展",
+        parentTry: "给 TA 留一块“不被评判对错”的创作自留地（手账、播客、剪辑、画画或 AI 故事实验），只欣赏不打分。",
+        parentAvoid: "“画这些/想这些奇奇怪怪的能当饭吃吗？先把正事干完！”（把 TA 最具辨识度的原创天赋贴成“不务正业”）",
+        parentAsk: "“如果完全不按死板模板来，让你按自己的审美和脑洞重新设计，你会把它改成什么样？”"
+      },
+      S: {
+        name: "共情联结力",
+        short: "共情 S",
+        color: "#0F8B78",
+        shadowFrom: "太在意同学和家人的情绪、容易替别人操心内耗，有时不太好意思拒绝",
+        shadowTo: "高敏锐度的人际雷达与温暖凝聚力：你是天然的团队粘合剂，能读懂别人没说出口的需求",
+        nearDemo: "校园心理社/朋辈倾听志愿者、社团迎新破冰担当、帮同学讲题或化解小组矛盾",
+        futureDemo: "心理学/教育与人才发展教练、用户洞察研究、社群主理与公益组织",
+        parentTry: "家里有情绪小摩擦或需要照顾长辈/弟弟妹妹时，请 TA 出出主意；也可支持同伴共学与志愿活动，在“被需要”中长出底气。",
+        parentAvoid: "“天天操心同学那点破事干嘛，少多管闲事，管好你自己就行了！”（否定 TA 天然的人际敏感度与善意）",
+        parentAsk: "“你观察人一直挺准的——你觉得刚才那个场面里，对方没说出口的真实感受可能是什么？”"
+      },
+      E: {
+        name: "破局影响力",
+        short: "影响 E",
+        color: "#D98A16",
+        shadowFrom: "主意大、不服管、急性子，讨厌按部就班的枯燥流程",
+        shadowTo: "天生的发起力与领导潜质：在混乱和不确定里，你敢拍板方向并号召资源把事做成",
+        nearDemo: "校辩论队/模拟联合国、校园义卖或运动会总调度、担任小组项目负责人带队分工",
+        futureDemo: "创业者/一人公司主理人、商业产品与项目操盘手、大型活动导演与谈判专家",
+        parentTry: "把家庭周末出行、聚餐选址或预算规划的“总策划权”彻底交给 TA，用约定目标代替中途指手画脚。",
+        parentAvoid: "“你就不能老实听安排吗？一个小孩子主意怎么那么多！”（把稀缺的领导潜质硬压成顺从）",
+        parentAsk: "“如果这件事全权交给你当总负责人来拍板分工，你会怎么定目标、怎么带着大家往前推？”"
+      },
+      C: {
+        name: "秩序架构力",
+        short: "秩序 C",
+        color: "#4B5B78",
+        shadowFrom: "有点完美主义、看到混乱或临时变卦就焦虑难受、显得有点固执",
+        shadowTo: "极强的系统构建与品控力：你能把一团乱麻拆成清晰步骤，让复杂事情稳稳落地不掉链子",
+        nearDemo: "活动物资预算表与排期统筹、搭建高颜值数字资料库/手账系统、负责小组进度把关",
+        futureDemo: "系统架构与项目管理（PMO）、供应链与运营总监、金融风控与精密流程设计",
+        parentTry: "家庭计划尽量提前沟通减少突袭变动；把旅行打包清单、家庭账目或资料归档交给 TA 设计，让有序感被真心点赞。",
+        parentAvoid: "“差不多就行了，至于为了这点小细节磨蹭半天吗？”（打击 TA 天生的严谨品控与秩序感）",
+        parentAsk: "“现在这堆事有点乱，如果你来帮咱们画一条最清楚的进度条和清单，你觉得先切哪三步最稳？”"
+      }
+    };
+
+    const DIM_ORDER = ["R", "I", "A", "S", "E", "C"];
+
+    const ARCHETYPES = {
+      "R_I": {
+        name: "硬核造物主",
+        power: "既能看透底层原理，又能亲手把它做出来，是把想法变成现实的工程型选手。",
+        nearStages: ["拆解旧数码或小家电做改造实验", "用开源硬件 / 3D 打印做实用小机关", "理化实验课的“魔改对照组”玩家"],
+        coolFields: ["仿生机器人研发工程师", "航空航天 / 精密原型设计师", "独立硬核极客创客"],
+        easterEggs: [
+          "下次家里有小电器或物品不好用时，顺手在心里画一版“如果我来改，会怎么改得更顺手”。",
+          "挑一个你好奇的机械/数码小物件，在 B 站看一条 5 分钟拆解视频，看看内部结构是不是和你猜的一样。"
+        ],
+        parentStage: "当家里需要选购数码产品、组装新家具或解决一个实操难题时，把“调研 + 决策 + 动手”整包交给 TA，完成后只夸具体巧妙之处。"
+      },
+      "R_A": {
+        name: "空间造梦师",
+        power: "能把脑海里的审美与氛围，变成摸得着、看得见的真实作品。",
+        nearStages: ["微缩场景 / 乐高 MOC 原创结构拼搭", "校园舞台剧灯光布景与手工道具总工", "低预算改造自己书桌的氛围感角落"],
+        coolFields: ["沉浸式主题乐园 / 密室空间设计师", "潮玩手办雕塑与工业造型师", "交互光影装置艺术家"],
+        easterEggs: [
+          "逛街或看电影时，随手拍下 1 张你觉得“光影或布置绝了”的角落存进专属灵感相册。",
+          "如果哪天想换换心情，只动书桌上的 2 件小摆件，看看氛围是不是瞬间变了。"
+        ],
+        parentStage: "给 TA 一笔小额“房间/书桌微改造预算”（比如 50–100 元），完全不干涉审美，让 TA 亲手把一个小角落变成自己喜欢的样子。"
+      },
+      "R_S": {
+        name: "行动守护者",
+        power: "不爱说漂亮空话，总在关键时刻出手帮人兜底，让人极其安心。",
+        nearStages: ["校园急救小队或户外研学安全保障员", "流浪动物救助 / 社区环保实操志愿者", "帮长辈搞定手机卡顿与智能家居配置"],
+        coolFields: ["运动康复理疗师", "应急救援与公益行动专家", "无障碍适老化产品体验师"],
+        easterEggs: [
+          "留心观察一天里，你顺手帮别人解决的那件小事——其实别人记在心里很久，只是没说出口。",
+          "下次有朋友吐槽某个软件/工具难用时，顺手给 TA 演示一个你发现的省事小技巧。"
+        ],
+        parentStage: "在家里遇到具体麻烦（如长辈不会用手机功能、出门搬运/安排杂事）时，郑重请 TA 帮忙并明确告诉 TA：“多亏你出手，这事一下踏实了。”"
+      },
+      "R_E": {
+        name: "现场指挥官",
+        power: "越到突发状况越冷静，能边干边带节奏，把失控现场迅速拉回正轨。",
+        nearStages: ["校运会 / 球赛的临场战术与场地总调度", "研学突遇暴雨或迷路时的现场应变官", "校园跳蚤市集实操摆摊与现场叫卖队长"],
+        coolFields: ["大型音乐节 / 电竞赛事总导演", "野外极限探险领队", "影视现场制片与实体品牌主理人"],
+        easterEggs: [
+          "看综艺或纪录片里遇到突发意外时，心里暗暗给现场打分：“换作是我，第一步会先干嘛？”",
+          "下次和朋友出门玩，如果大家陷入“吃什么去哪玩”死循环，顺手扔出 2 个靠谱方案帮大家拍板。"
+        ],
+        parentStage: "把家庭短途出游或节假日聚餐的“现场总指挥权”放给 TA，哪怕中间出了小岔子也先稳住不指责，让 TA 体验一次真正带队通关。"
+      },
+      "R_C": {
+        name: "落地架构师",
+        power: "能把混乱的大任务拆成靠谱步骤，并稳稳高质量交付，从不掉链子。",
+        nearStages: ["航模 / 编程作品的标准化组装与 Bug 验收", "用快捷指令或小脚本省掉电脑重复操作", "给全家设计零遗漏的远途旅行装备矩阵"],
+        coolFields: ["智能制造与精密供应链架构师", "民航签派与大型工程品控总师", "独立效率软件 / 自动化工具开发者"],
+        easterEggs: [
+          "下次刷到别人分享的“神级收纳/效率神器”，顺手存 1 个你觉得设计最合理的点。",
+          "挑一个你常玩的游戏或爱做的事，心里盘一盘自己总结出的“最稳通关流水线”。"
+        ],
+        parentStage: "遇到全家打包行李、整理重要文件或安排复杂日程时，邀请 TA 来设计流程和清单，并认真按 TA 的流程执行一次。"
+      },
+      "I_A": {
+        name: "脑洞解码师",
+        power: "既有穿透表象的深度思考，又有天马行空的独特表达，天生自带观点感。",
+        nearStages: ["给喜欢的动漫 / 游戏写底层世界观设定集", "把枯燥史地生冷知识做成 3 分钟脑洞科普", "用 AI 共创一套原创科幻短篇与概念分镜"],
+        coolFields: ["3A 游戏世界观与叙事主策划", "科学可视化与纪录片视觉导演", "AI 创意交互产品设计师"],
+        easterEggs: [
+          "把脑子里冒出来的某个奇怪脑洞（哪怕很离谱）随手丢进手机备忘录，攒够 3 条再回头看会超有意思。",
+          "挑一个你好奇的冷知识，丢给 AI 让它用你最喜欢的动漫/电影画风生成一张概念图玩玩。"
+        ],
+        parentStage: "晚饭后聊到社会热点或科幻电影时，多问一句“你觉得背后的底层逻辑/隐藏隐喻是什么”，把 TA 的奇思妙想当成平等对话的精彩观点。"
+      },
+      "I_S": {
+        name: "洞察引路人",
+        power: "既懂人性冷暖，又能一眼看清问题根源，总能说出让人恍然大悟的话。",
+        nearStages: ["校园树洞 / 朋辈心理角的深度倾听者", "剖析小说与电影复杂反派动机的读书会主讲", "帮朋友拆解“为什么总吵架”的沟通卡点"],
+        coolFields: ["发展与青少年心理学研究者", "深度人物访谈记者 / 播客主理人", "用户行为洞察与组织发展顾问"],
+        easterEggs: [
+          "看剧或看动漫时，挑一个你最有感触的反派或配角，琢磨一下“他为什么会变成这样”。",
+          "和聊得来的朋友吐槽时，留意一下自己是不是总能一针见血点出 TA 没意识到的关键。"
+        ],
+        parentStage: "当你自己在工作或生活里遇到人际小困惑时（脱敏后），不妨真诚问问 TA 的看法——被大人认真请教“你怎么看人心”，对这类孩子是顶级的胜任感。"
+      },
+      "I_E": {
+        name: "战略破局者",
+        power: "先看穿游戏底层规则，再找到胜率最高的打法，天生适合破局与攻坚。",
+        nearStages: ["辩论赛 / 模拟联合国里的拆台质询主力", "研究桌游或电竞版本机制与高胜率套路", "帮小组作业找到“少走一半弯路”的最优解"],
+        coolFields: ["科技商业战略与风险投资分析师", "AI 商业产品经理", "商事谈判专家与公共政策研究员"],
+        easterEggs: [
+          "挑一家你常去的奶茶店或常玩的 App，顺手猜猜“它到底靠什么悄悄把人留住并赚钱的”。",
+          "遇到一件觉得“规则设计得很蠢”的事时，在心里给它改写一条更聪明的 2.0 规则。"
+        ],
+        parentStage: "给 TA 留出“允许合法辩论”的空间——家里定规矩时，允许 TA 摆事实讲道理提出反方案，只要逻辑成立就采纳，把“爱抬杠”直接升级成战略思考。"
+      },
+      "I_C": {
+        name: "逻辑侦探",
+        power: "擅长从零散杂乱的信息里揪出规律与漏洞，精准度和严谨度极高。",
+        nearStages: ["密室 / 推理桌游社的硬核盘凶主力", "用表格给家里做数码 / 酒店参数横评", "专门给热搜伪科学做“溯源打假”的考据党"],
+        coolFields: ["网络安全白帽黑客 / 漏洞挖掘专家", "AI 大模型评测与数据科学家", "金融风控建模与法证审计师"],
+        easterEggs: [
+          "下次在网上看到一个很唬人的热搜标题，顺手花 2 分钟找找它的原始数据来源，体验一次“一键打假”。",
+          "留意一下你在看推理小说、玩桌游或做题时，最享受是不是把所有线索严丝合缝拼上的那一秒。"
+        ],
+        parentStage: "家里做大件消费决策（买电脑、选旅游酒店）前，请 TA 当“数据分析师”做个 3 选 1 优劣对比，并真正采纳 TA 的结论。"
+      },
+      "A_S": {
+        name: "故事疗愈师",
+        power: "能用温柔而有感染力的方式捕捉情绪、打动人心，作品自带温度。",
+        nearStages: ["校园广播站深夜电台 / 原创配音与乐队", "画治愈系四格漫画或剪辑高共鸣影视混剪", "用定制歌单与手写卡片接住朋友情绪"],
+        coolFields: ["动画电影编剧 / 独立音乐制作人", "表达性艺术疗愈师与绘本作者", "高共情品牌叙事导演"],
+        easterEggs: [
+          "下次听到一句直击心灵的歌词或台词，顺手记下来，不发朋友圈、只留给自己建一座“秘密情绪博物馆”。",
+          "如果最近有点 emo，试着不用“开心/难过”这种大词，给此刻的情绪起一个像天气或颜色一样的专属名字。"
+        ],
+        parentStage: "尊重 TA 的细腻情绪，切忌说“别想太多/太玻璃心”；看到 TA 写的片段、画的涂鸦或分享的歌单时，认真听完并说说“哪一个细节打动了你”。"
+      },
+      "A_E": {
+        name: "潮流策展人",
+        power: "点子又新又敢推，天生能把好创意包装出影响力，吸引同频的人围观。",
+        nearStages: ["用 3 秒抓眼球封面打造爆款招新短视频", "把冷门爱好包装成全班围观的主题快闪展", "试运营一个垂直小众兴趣的图文 / 播客小号"],
+        coolFields: ["新消费品牌主理人与艺术策展人", "创意广告总监 / 爆款内容操盘手", "独立文化 IP 孵化人"],
+        easterEggs: [
+          "刷到一条莫名爆火的视频或商品时，顺手猜猜“它前 3 秒到底靠哪一点钩住了人”。",
+          "脑补一下：如果给你 0 元预算在学校发起一个最酷的小活动，你会给它起个什么让人秒懂的标题？"
+        ],
+        parentStage: "支持 TA 在安全边界内尝试“对外展示作品”（校园海报、小众分享号、市集摊位），让 TA 真实体验“我的创意真的被别人喜欢”的正反馈。"
+      },
+      "A_C": {
+        name: "秩序美学家",
+        power: "既追求好看独特，又要求结构工整有条理，做出来的东西总是高级又舒服。",
+        nearStages: ["把凌乱笔记重排成全班传阅的高颜值手账", "搭建按配色与标签分类的个人书影音数字馆", "担任班级展示 PPT 与校刊的首席排版官"],
+        coolFields: ["UI/UX 交互与字体平面设计师", "独立书籍装帧与信息图表设计师", "极简美学数字工具设计师"],
+        easterEggs: [
+          "下次看到一张让你觉得“排版真舒服”的海报或 App 界面，随手截屏存着，你的好品味就是这样一点点长出来的。",
+          "挑一个你常用的文件夹或歌单封面，顺手换一套看着最顺眼的命名或配色。"
+        ],
+        parentStage: "家里需要做 PPT、电子相册、旅行纪念册或美化空间布局时，把“首席设计师”的头衔交给 TA，认真肯定 TA 对细节和美感的坚持。"
+      },
+      "S_E": {
+        name: "团队点火器",
+        power: "既懂照顾每个人的感受，又能把大家拧成一股绳，是让人愿意追随的温暖领袖。",
+        nearStages: ["文艺汇演 / 迎新破冰局的气氛主持与冷场终结者", "把陌生同学迅速拧成合作小队的社团发起人", "攒局组织同频好友做学习互助或趣味小队"],
+        coolFields: ["高凝聚力社群主理人与团队教练", "公益项目发起人与跨界公关总监", "创新企业组织文化负责人"],
+        easterEggs: [
+          "留意一下：在朋友聚会冷场或者大家意见不合时，是不是经常靠你一句话就把气氛重新拉热了？",
+          "下次遇到一个新圈子，试着只记住 1 个你觉得有趣的新朋友的一个小闪光点。"
+        ],
+        parentStage: "鼓励 TA 参与社团组织、班级活动策划或家庭聚会主持，同时悄悄提醒 TA：“照顾别人感受很棒，但也完全有权利先保护自己的电量。”"
+      },
+      "S_C": {
+        name: "幕后大管家",
+        power: "细心周到又靠谱，有你在团队就绝不掉链子，是隐藏的定海神针。",
+        nearStages: ["校园大型演出的后台动线与物资总控", "小组课题里兜底截止时间与汇总资料的定海神针", "记得所有重要纪念日并悄悄筹备惊喜的细节控"],
+        coolFields: ["影视制片统筹与大型项目总监（PMO）", "高端体验运营与客户成功架构师", "国际赛事 / 会议精密保障总管"],
+        easterEggs: [
+          "在帮别人兜底之前，试着心里默问一句：“这件事帮完，我自己的电量还够不够？”——你的靠谱非常珍贵，别被白白耗光。",
+          "回想一件最近因为你的细心而避免掉的大麻烦，给自己悄悄记一功。"
+        ],
+        parentStage: "这类孩子往往太懂事、容易委屈自己成全别人。家长要主动看见 TA 在幕后默默做的琐事并大声感谢，同时刻意给 TA 划出“不用照顾任何人”的独处时间。"
+      },
+      "E_C": {
+        name: "节奏掌舵手",
+        power: "既有清晰目标感，又能用硬核计划把目标稳稳盯落地，效率感拉满。",
+        nearStages: ["研究性学习课题的进度把控与分工项目经理", "设计并跑通一套寒暑假“玩学双赢时间表”", "管好义卖进货预算、成本核算与倒计时冲刺"],
+        coolFields: ["一人公司（OPC）创始人与独立操盘手", "企业战略运营总监（COO）", "精密投资规划与管理咨询合伙人"],
+        easterEggs: [
+          "挑一件你本来就想做的事，顺手在心里给它画一条“3 步极简进度条”，看看划掉第一步时是不是特别爽。",
+          "观察一下，你是不是对“说到做到、不拖泥带水”的人天然最有好感？"
+        ],
+        parentStage: "不要用微观管理去盯 TA 的每一步，而是和 TA 像合作伙伴一样对齐大目标和底线时间，把中间的执行节奏完全交给 TA 自己掌舵。"
+      }
+    };
+
+    // 20 Questions (Part A options each include a concise `clue` for v1.1 Evidence Chain)
+    const QUESTIONS = [
+      // PART A
+      {
+        part: "A",
+        tieWeight: true,
+        text: "学校周五要搞校园跳蚤市集，你们小组周三还一团乱麻，你最本能会先接手哪件事？",
+        options: [
+          { tag: "A", text: "先动手把摊位架子、道具和实物陈列搞定", dim: "R", clue: "校园市集混乱时，本能先动手搭摊位、摆实物" },
+          { tag: "B", text: "研究往年哪个摊位最火、定价多少最容易成交", dim: "I", clue: "校园市集前，本能先研究热销规律和定价策略" },
+          { tag: "C", text: "站出来给大家分工，拍板先干什么、再找谁拉客", dim: "E", clue: "小组一团乱麻时，本能站出来分工拍板带节奏" },
+          { tag: "D", text: "列一张物资清单、预算表和值班时间表，确保不漏项", dim: "C", clue: "校园市集筹备时，先列物资、预算和值班清单防漏项" }
+        ]
+      },
+      {
+        part: "A",
+        text: "周末你偶然刷到一个超有意思的新领域（比如配音、编程、手办、心理学），你第一步通常会怎么玩？",
+        options: [
+          { tag: "A", text: "疯狂查资料、看原理测评，想搞清楚它底层是怎么运作的", dim: "I", clue: "遇到新领域，第一步先查资料拆解底层原理" },
+          { tag: "B", text: "立刻脑补自己如果来做，能整出什么独一无二的花活", dim: "A", clue: "刷到新领域，立刻脑补自己能玩出什么原创花活" },
+          { tag: "C", text: "马上分享给好朋友，想找个搭子一起讨论、一起入坑", dim: "S", clue: "发现好玩的领域，第一时间想分享给朋友一起入坑" },
+          { tag: "D", text: "琢磨这玩意儿能不能做成一个小项目、小账号或者拿去展示", dim: "E", clue: "看新领域时，下意识琢磨能不能做成项目去展示" }
+        ]
+      },
+      {
+        part: "A",
+        text: "如果学校允许你把一间空教室改成“梦想空间”，你最享受哪个环节？",
+        options: [
+          { tag: "A", text: "亲手组装家具、接线布灯，把空间一点点搭出来", dim: "R", clue: "改造梦想空间时，最享受亲手组装和布灯的实操感" },
+          { tag: "B", text: "设计整体风格、配色、涂鸦墙和氛围灯光", dim: "A", clue: "改造教室时，最享受设计风格配色和氛围视觉" },
+          { tag: "C", text: "想象大家放学后聚在这里聊天、吐槽、放松的画面", dim: "S", clue: "规划空间时，脑海里最先浮现大家聚在一起放松的画面" },
+          { tag: "D", text: "规划好每个区域的功能分区、收纳动线和使用公约", dim: "C", clue: "改造空间时，本能先把功能分区、动线和公约理顺" }
+        ]
+      },
+      {
+        part: "A",
+        tieWeight: true,
+        text: "看一部悬疑电影或玩一款解谜游戏时，最让你上头的是什么？",
+        options: [
+          { tag: "A", text: "亲自操作机关、尝试各种道具组合通关的爽感", dim: "R", clue: "玩解谜最上头的是亲自操作机关和道具组合" },
+          { tag: "B", text: "从细节里抓出伏笔、比主角先一步推理出真相", dim: "I", clue: "看悬疑片最上头的是抓伏笔、抢先推理出真相" },
+          { tag: "C", text: "被它惊艳的画面构图、配乐或意想不到的世界观震撼", dim: "A", clue: "看作品最容易被惊艳构图、配乐或独特世界观击中" },
+          { tag: "D", text: "共情角色之间的羁绊与挣扎，看完忍不住想找人聊感受", dim: "S", clue: "看故事最上头的是共情角色羁绊，看完想找人聊感受" }
+        ]
+      },
+      {
+        part: "A",
+        text: "语文或主题课要做一个 5 分钟的脱口秀分享，你最怕哪种情况（反向说明你最看重）？",
+        options: [
+          { tag: "A", text: "论点站不住脚、逻辑有漏洞，被人一问就答不上来", dim: "I", clue: "做分享时最看重论点严密、经得起追问" },
+          { tag: "B", text: "内容和别人千篇一律、平平无奇，一点创意和记忆点都没有", dim: "A", clue: "做分享时最怕千篇一律，极度看重独特创意点" },
+          { tag: "C", text: "讲得太干巴，台下没人听、带不动全场气氛", dim: "E", clue: "上台分享时最看重感染力和能不能带动全场" },
+          { tag: "D", text: "结构混乱、超时或忘词，没有按自己排练好的节奏走完", dim: "C", clue: "做分享时最在意结构清晰和精准卡住排练节奏" }
+        ]
+      },
+      {
+        part: "A",
+        text: "班级秋游突然下起大雨，原定户外活动全泡汤了，大家开始抱怨，你通常会？",
+        options: [
+          { tag: "A", text: "赶紧看看现场有什么雨具、场地物资能先利用起来救急", dim: "R", clue: "秋游突发大雨，第一时间看现场有什么物资能救急" },
+          { tag: "B", text: "先安抚情绪最崩溃或落单的同学，让气氛别那么僵", dim: "S", clue: "突发意外大家抱怨时，先去照顾情绪低落或落单的人" },
+          { tag: "C", text: "立刻提议一个新玩法，号召大家投票转向室内活动", dim: "E", clue: "原定计划泡汤时，立刻抛出新方案号召大家转向" },
+          { tag: "D", text: "迅速核对人数、集合时间和车次变动，确保后面不乱套", dim: "C", clue: "突发状况下，迅速核对人数、时间和变动防止乱套" }
+        ]
+      },
+      {
+        part: "A",
+        tieWeight: true,
+        text: "假如你可以用 AI 工具在一周内做出一个属于自己的小作品，你最想做哪一个？",
+        options: [
+          { tag: "A", text: "一个能自动帮我干苦活的实用小工具或桌面硬件小装置", dim: "R", clue: "想用 AI 做能解决现实麻烦的实用小工具/硬件" },
+          { tag: "B", text: "一个能帮我深度拆解冷知识、找出规律的专属知识库", dim: "I", clue: "想用 AI 搭一个深度拆解冷知识、挖规律的知识库" },
+          { tag: "C", text: "一部原创漫画、短片、音乐专辑或虚拟角色设定集", dim: "A", clue: "想用 AI 创作原创漫画、短片、音乐或角色设定集" },
+          { tag: "D", text: "一个能吸引几千人围观、甚至能帮我赚到第一桶金的小项目", dim: "E", clue: "想用 AI 做一个能吸引围观甚至赚第一桶金的项目" }
+        ]
+      },
+      {
+        part: "A",
+        text: "你的好朋友最近因为一次考试失利特别丧，来找你吐槽，你的第一反应更接近？",
+        options: [
+          { tag: "A", text: "直接约 TA 出去打球、逛街或干点实事，动起来就不 emo 了", dim: "R", clue: "朋友低落时，喜欢用一起动起来干实事帮 TA 走出来" },
+          { tag: "B", text: "帮 TA 冷静复盘试卷，看看究竟是哪个环节出了问题", dim: "I", clue: "朋友考砸吐槽时，本能想帮 TA 冷静拆解问题根源" },
+          { tag: "C", text: "先什么大道理都不讲，专心听 TA 倒完苦水、抱抱安慰", dim: "S", clue: "朋友难过时，先不讲道理而是专心接住对方情绪" },
+          { tag: "D", text: "帮 TA 重新理一份可执行、不那么焦虑的下阶段复习计划", dim: "C", clue: "朋友焦虑时，习惯帮对方把混乱理成清晰可执行计划" }
+        ]
+      },
+      {
+        part: "A",
+        text: "让你给一个社团招新做一次宣传，你觉得自己最拿手的是哪一环？",
+        options: [
+          { tag: "A", text: "写出让人眼前一亮的文案、画海报或剪一条有网感的视频", dim: "A", clue: "社团招新时，最拿手写亮眼文案、做视觉或剪视频" },
+          { tag: "B", text: "在招新摊位上和新生聊天破冰，让社恐也能舒服地留下来", dim: "S", clue: "招新现场最擅长聊天破冰，让陌生人迅速感到舒服" },
+          { tag: "C", text: "负责上台宣讲、谈赞助场地，或者设计一套拉新激励玩法", dim: "E", clue: "社团招新最拿手上台宣讲、谈资源或设计拉新玩法" },
+          { tag: "D", text: "管好报名表、群通知、签到表和招新流程，保证零失误", dim: "C", clue: "招新中能把报名、通知、签到流程管得井井有条零失误" }
+        ]
+      },
+      {
+        part: "A",
+        text: "下面哪种日常“小毛病”，偶尔会在你身上出现？",
+        options: [
+          { tag: "A", text: "听人光讲大道理容易走神，给我东西直接上手试反而学得快", dim: "R", clue: "听纯理论容易走神，但直接上手实操学得飞快" },
+          { tag: "B", text: "经常因为追问“为什么非得这样”或抓出漏洞，被人说爱抬杠", dim: "I", clue: "常因追问“为什么非得这样”或抓漏洞被人说爱抬杠" },
+          { tag: "C", text: "脑子经常跑偏想些奇奇怪怪的画面，很难按标准模板交差", dim: "A", clue: "脑子爱跑偏想奇特画面，讨厌按死板模板交差" },
+          { tag: "D", text: "看到杂乱无章的桌面、文件或临时变卦的计划就浑身难受", dim: "C", clue: "对杂乱无章或临时打乱的计划格外敏感" }
+        ]
+      },
+      {
+        part: "A",
+        text: "假如你被选进一部校园冒险动画当主角团成员，你最想拿哪个剧本？",
+        options: [
+          { tag: "A", text: "武器与装备大师——关键时刻掏出亲手改装的神器逆转战局", dim: "R", clue: "冒险剧本里偏爱亲手改装装备逆转战局的实干角色" },
+          { tag: "B", text: "幻术与灵感法师——用出人意料的奇思妙想打破死局", dim: "A", clue: "冒险剧本里偏爱用奇思妙想打破死局的灵感角色" },
+          { tag: "C", text: "团队治愈与情报核心——总能读懂队友和对手没说出口的心思", dim: "S", clue: "冒险剧本里偏爱读懂人心、凝聚队友的治愈核心" },
+          { tag: "D", text: "小队队长——在所有人迷茫时拍板方向，带队冲锋", dim: "E", clue: "冒险剧本里愿意在迷茫时拍板方向、带队冲锋" }
+        ]
+      },
+      {
+        part: "A",
+        tieWeight: true,
+        text: "如果未来有机会选一门完全不算分、纯靠兴趣的选修课，你最可能选哪一门？",
+        options: [
+          { tag: "A", text: "《反常识侦探课：如何用数据和逻辑拆穿生活里的伪科学》", dim: "I", clue: "对“用数据逻辑拆穿伪科学”这类深度探索课最感兴趣" },
+          { tag: "B", text: "《人类观察实验室：为什么人会有情绪、以及怎么读懂别人》", dim: "S", clue: "对“观察人类情绪、读懂他人”充满天然好奇" },
+          { tag: "C", text: "《迷你创业实战：从 0 发起一个项目并说服别人支持你》", dim: "E", clue: "对“从 0 发起项目并说服别人支持”跃跃欲试" },
+          { tag: "D", text: "《极简系统术：如何把复杂的人生目标变成清晰的进度条》", dim: "C", clue: "喜欢把复杂目标变成清晰可控的系统进度条" }
+        ]
+      },
+      // PART B
+      {
+        part: "B",
+        text: "玩一款刚上手的新游戏，或者学一项全新技能，让你选初始难度，你更倾向哪种？",
+        options: [
+          { tag: "A", text: "先选简单模式稳稳通关，哪怕慢一点，也比一直卡关挫败强", effects: { C_gap: 2 } },
+          { tag: "B", text: "选个稍微有点挑战的，卡关就去搜攻略，死磕过去特别爽", effects: { Growth: 2 } },
+          { tag: "C", text: "看好朋友选哪个，大家能一起联机互动才好玩，难度无所谓", effects: { peerDriven: 1 } },
+          { tag: "D", text: "不看推荐路线，先自己瞎点瞎试，哪条路好玩就往哪钻", effects: { selfSpark: 1 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "同桌小明最近作业明明会做，却总拖到半夜才写，你直觉最可能的原因是？",
+        options: [
+          { tag: "A", text: "家里管太紧了，只有半夜大人睡了，那点时间才真正属于自己", effects: { A_gap: 2 } },
+          { tag: "B", text: "怕认真写了还是达不到高标准，干脆拖到最后，考不好也能怪时间不够", effects: { C_gap: 2, fixedHint: 1 } },
+          { tag: "C", text: "白天在学校绷得太紧，回家得先刷会儿手机回血，真不是故意摆烂", effects: { Burnout: 2 } },
+          { tag: "D", text: "没人真关心他白天的委屈，磨蹭一下反而能换来点喘息或存在感", effects: { R_gap: 2 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "你费了挺大劲做完一件让自己有点得意的事，下面哪种回应最让你心里舒服？",
+        options: [
+          { tag: "A", text: "“你自己拿的主意、自己推进完的，真挺酷的！”", effects: { A_gap: 1 } },
+          { tag: "B", text: "“我看你中间卡住还换了个办法，这个突破挺厉害的！”", effects: { Growth: 1 } },
+          { tag: "C", text: "“太懂你花的心思了，快跟我讲讲你是怎么想到的！”", effects: { R_gap: 2 } },
+          { tag: "D", text: "其实不用夸太夸张，给我留点安静空间自己乐会儿就够了", effects: { A_gap: 1 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "班里新来一个在某个领域特别牛的转学生，你内心第一瞬间的微妙反应更接近？",
+        options: [
+          { tag: "A", text: "悄悄观察 TA 是怎么练出来的，顺便偷师两招", effects: { Growth: 2 } },
+          { tag: "B", text: "有点酸又有点慌，感觉自己原本还可以的地方瞬间不够看了", effects: { C_gap: 2, fixedHint: 1 } },
+          { tag: "C", text: "佩服归佩服，但每个人赛道不一样，反正我也没打算卷那个", effects: { Growth: 1 } },
+          { tag: "D", text: "挺想跟 TA 交朋友的，跟厉害的人待一块感觉会很有意思", effects: { Growth: 1, peerDriven: 1 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "假如你要帮一个“不想跟爸妈聊天”的朋友，给 TA 爸妈写一条匿名纸条，你最想写哪句？",
+        options: [
+          { tag: "A", text: "“别什么都替我安排好，哪怕走点弯路，也让我自己选一次吧。”", effects: { A_gap: 2 } },
+          { tag: "B", text: "“别总拿我跟别人比，我已经很努力了，能不能先看看我做对的地方？”", effects: { C_gap: 2 } },
+          { tag: "C", text: "“能不能先别急着讲道理和给建议，就单纯听我吐槽五分钟？”", effects: { R_gap: 2 } },
+          { tag: "D", text: "“我知道你们是为我好，但最近真的太累了，给我留点什么都不干的放空时间。”", effects: { Burnout: 2 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "一次挺看重的考试或比赛意外失手，隔天早上醒来，哪种念头最像真实会从你脑子里飘过的？",
+        options: [
+          { tag: "A", text: "“要是当时换个方法/早点盯紧那个坑就好了，下次得改改打法。”", effects: { Growth: 2 } },
+          { tag: "B", text: "“感觉我在这一块可能真不是这块料，再使劲好像也就这样了。”", effects: { C_gap: 1, fixedHint: 2 } },
+          { tag: "C", text: "“最烦的不是没考好，是接下来要面对周围人的眼神、叹气和追问。”", effects: { R_gap: 2, fixedHint: 1 } },
+          { tag: "D", text: "“烦死了不想复盘，先让我缓两天再说，现在看一眼卷子就头大。”", effects: { Burnout: 2 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "假设学校突然宣布下个月取消所有期中考试，改成“自选课题展示月”，你的第一反应是？",
+        options: [
+          { tag: "A", text: "爽翻了！脑子里立刻冒出两三个一直想折腾的点子", effects: { selfSpark: 2 } },
+          { tag: "B", text: "挺期待的，但最好能跟一两个合拍的搭子组队一起干", effects: { peerDriven: 2 } },
+          { tag: "C", text: "说实话有点慌，没有明确范围和评分标准，反而不知道怎么拿高分", effects: { C_gap: 1 } },
+          { tag: "D", text: "随便吧，反正大概率还是会很卷，我只想借机多睡几天觉", effects: { Burnout: 2 } }
+        ]
+      },
+      {
+        part: "B",
+        text: "如果现在能给你的生活装一个“外挂按钮”，只能选一个，你立刻会按哪一个？",
+        options: [
+          { tag: "A", text: "【自主权按钮】：每天有 2 小时完全归我支配，没人过问、没人打断", effects: { A_gap: 2 } },
+          { tag: "B", text: "【开窍按钮】：选定一个我卡壳的领域，瞬间打通任督二脉、体验一把碾压感", effects: { C_gap: 2 } },
+          { tag: "C", text: "【同频按钮】：身边最重要的人突然完全懂我，不用解释就能接住我的情绪", effects: { R_gap: 2 } },
+          { tag: "D", text: "【满血复活按钮】：一键清空所有疲惫和焦虑，找回小时候对啥都好奇的劲头", effects: { Burnout: 2 } }
+        ]
+      },
+      // PART C (v1.4 Motivation Switch / Ignition Triggers)
+      {
+        part: "C",
+        tieWeight: true,
+        text: "一件本来挺无聊的事（比如整理资料或基础练习），下面哪种情况最容易让你突然愿意去干？",
+        options: [
+          { tag: "A", text: "把它当成打怪闯关，看看自己能不能破上次的速度或正确率纪录", motiv: "challenge" },
+          { tag: "B", text: "有个聊得来的搭子陪我一起干，或者有人等着我给 TA 讲明白", motiv: "social" },
+          { tag: "C", text: "提前说好“干完这块就彻底收工、绝不加码”，剩下的时间完全归我", motiv: "contract" },
+          { tag: "D", text: "突然发现这东西背后的原理挺酷，或者能用在我自己喜欢的事上", motiv: "curiosity" }
+        ]
+      },
+      {
+        part: "C",
+        text: "如果让你当教练带一个有点懒散的学弟/学妹，你直觉下面哪招最管用？",
+        options: [
+          { tag: "A", text: "帮 TA 拆成一个个小关卡，每过一关就给 TA 看到明显的升级进度", motiv: "challenge" },
+          { tag: "B", text: "给 TA 找个合拍的学习搭子，或者让 TA 在小组里认领一个“离不开 TA”的小任务", motiv: "social" },
+          { tag: "C", text: "跟 TA 签个透明协议：定好最低底线和完成后的自由奖励，绝不临时加活", motiv: "contract" },
+          { tag: "D", text: "先别逼 TA 刷题，带 TA 看看这个领域最酷、最好玩的应用到底长啥样", motiv: "curiosity" }
+        ]
+      },
+      {
+        part: "C",
+        tieWeight: true,
+        text: "回想你“明明没人催，自己却干得特别起劲”的时刻，那次最核心的爽感来自？",
+        options: [
+          { tag: "A", text: "攻克了一个原本觉得搞不定的难点，那一刻觉得自己超强", motiv: "challenge" },
+          { tag: "B", text: "和喜欢的人一起讨论、配合，或者做完后帮到了别人、被真心点赞", motiv: "social" },
+          { tag: "C", text: "目标清清楚楚、推进得干脆利落，做完立刻拿到了自己想要的结果/自由", motiv: "contract" },
+          { tag: "D", text: "完全沉浸在自己的脑洞和探索里，不知不觉时间就过去了", motiv: "curiosity" }
+        ]
+      },
+      {
+        part: "C",
+        isAnti: true,
+        text: "大人用下面哪种方式“鼓励”你，反而最容易让你瞬间下头、一点不想动？",
+        options: [
+          { tag: "A", text: "动不动就说“你现在不努力以后就完了”，只讲恐吓不讲怎么突破", motiv: "challenge", antiNote: "最反感“焦虑恐吓式催促”（不努力就完了），需要正向破关感而非吓唬" },
+          { tag: "B", text: "总是把我关在屋里一个人埋头苦干，连找朋友聊两句都要被说", motiv: "social", antiNote: "最反感“孤立苦学”，切断同伴交流会直接抽干 TA 的动力" },
+          { tag: "C", text: "说好写完这张卷子就能休息，结果写完又顺手塞来两张", motiv: "contract", antiNote: "最恨“临时加码与失信”——一旦破坏约定，TA 以后只会用故意磨蹭来防御" },
+          { tag: "D", text: "什么都不解释，只反复说“别问为什么，反正考高分有用，考好给你买东西”", motiv: "curiosity", antiNote: "最反感“不讲意义的纯物质交易”，用买东西换分数反而会毁掉 TA 的内在好奇心" }
+        ]
+      }
+    ];
+
+    const MOTIV_PROFILES = {
+      challenge: {
+        name: "🔥 挑战通关型",
+        short: "吃升级打怪与破纪录",
+        desc: "TA 的自驱发动机是“变强感”和“可视化进步”。枯燥的机械重复会让 TA 迅速熄火，但只要把任务包装成跳一跳够得着的关卡，TA 自己就会想赢。",
+        dailySign: "平时打游戏或遇到感兴趣难题能死磕到底，但对毫无挑战性的抄写、反复刷熟题极度不耐烦。",
+        avoidLine: "“你现在不努力，以后考不上好学校就彻底完了！”（焦虑恐吓对挑战型完全无效，反而触发摆烂）",
+        askLine: "“如果把今天最难啃的这块当成小 Boss，你觉得定个什么‘破自己昨日纪录’的小指标，通关后会挺爽的？”",
+        actions: [
+          "把大任务游戏化：和 TA 一起把枯燥作业改成“挑战自己的昨日纪录”（如准确率/耗时），只和过去的自己比，绝不和别人比。",
+          "制造跳一跳够得着的阶梯：太简单嫌无聊、太难会退缩，每次把难点切成 15–20 分钟可通关的小 Boss，过关立刻可视化打钩。"
+        ]
+      },
+      social: {
+        name: "🤝 同伴共燃型",
+        short: "吃合拍搭子与被需要感",
+        desc: "TA 的自驱发动机是“人际同频”和“被需要”。独自关在房间苦学会让 TA 能量骤降，但在共同讨论、组队打卡或教别人时，效率会翻倍。",
+        dailySign: "一个人关房间容易发呆磨蹭，但一旦和聊得来的同学结伴学习、或者被请教讲题时，瞬间神采奕奕。",
+        avoidLine: "“以后少跟同学凑一块，回屋关门自己一个人埋头刷题！”（孤立苦学会迅速抽干同伴共燃型的电量）",
+        askLine: "“这块内容你打算自己先过一遍，还是约个合拍搭子互相抽查，或者今晚你当小老师给我讲懂其中一道题？”",
+        actions: [
+          "允许“费曼小老师”玩法：请 TA 每天挑 1 道刚搞懂的题或知识点讲给你听（你假装不懂多提问），让 TA 在“被需要”中主动巩固。",
+          "支持找合拍的学习/兴趣搭子：允许在约定规则内和同学结伴学习、线上互相报进度，把“社交需求”变成推动力而不是对立面。"
+        ]
+      },
+      contract: {
+        name: "🎯 目标契约型",
+        short: "吃透明边界与绝不加码",
+        desc: "TA 的自驱发动机是“规则公平”和“结果兑现”。TA 并不排斥付出努力，但极度在意边界感——只要约定清晰且大人守信，TA 的执行力会非常稳。",
+        dailySign: "提前说好“写完这块就彻底收工”，TA 往往能高效推进；但如果大人看到写得快就顺手加两张卷子，下次 TA 就会故意磨蹭防御。",
+        avoidLine: "“既然这么快写完了，那顺手把这两张附加卷子也写了吧！”（破坏契约临时加码，TA 以后只会故意磨蹭防御）",
+        askLine: "“咱们先把今晚的‘完工红线’定死——达成哪两项就算彻底收工、我保证绝不加码，剩下时间全归你支配？”",
+        actions: [
+          "建立“铁律契约”：每天/每周提前商量好明确的“完工红线”，一旦达标立刻收工，家长绝对不临时加码（哪怕 TA 提前写完了）。",
+          "把自由时间当作显性兑现：提前说清“高质量搞定这块，省下来的时间 100% 归你支配”，让高效变成对 TA 自己的直接奖赏。"
+        ]
+      },
+      curiosity: {
+        name: "✨ 好奇意义型",
+        short: "吃真实联结与探索欲",
+        desc: "TA 的自驱发动机是“为什么这事酷”和“与我有关”。单纯用考高分画大饼或物质利诱反而会触发逆反（过度理由效应），先点亮好奇心才能长效续航。",
+        dailySign: "只要没搞懂“学这个有什么用”，怎么催都推不动；可一旦跟 TA 喜欢的电影、游戏、热点或现实问题连上线，自己查资料都能查半天。",
+        avoidLine: "“别问学这个有什么用，考高分我就给你买想要的东西！”（纯物质交易反而会毁掉好奇型孩子珍贵的内在兴趣）",
+        askLine: "“这个知识点看着挺枯燥的，你有没有好奇过它在你喜欢的电影、游戏或真实世界里到底藏在哪里？”",
+        actions: [
+          "把枯燥学科挂钩到真实世界：聊历史/物理/英语时，从 TA 喜欢的电影、游戏、热点或 AI 工具切入，先回答“这玩意儿在真实世界怎么用”。",
+          "少用物质交易换分数，多给“探索资源”：把奖励从买买买换成支持 TA 折腾好奇的小项目、看展、买感兴趣的专业工具或书。"
+        ]
+      }
+    };
+
+    const PARENT_SCRIPTS = {
+      autonomy: {
+        label: "优先补电维度：🎛️ 掌控权电量（孩子当下最缺“自己说了算”的选择空间）",
+        avoid: [
+          "“我都是为你好，听我的少走弯路。”（会直接触发青春期争夺控制权的逆反）",
+          "“作业写完了吗？怎么还在磨蹭？赶紧按计划来！”（把原本想做的事变成“替你完成任务”）",
+          "“周末我已经帮你报好/安排好了。”（剥夺选择权后，孩子只能用拖延来找回主权）"
+        ],
+        ask: [
+          "“这周的安排里，有哪块你最想完全自己拍板，我只负责配合？”",
+          "“这件事我有两个想法，但决定权在你——你更倾向 A 还是 B，或者你有第 3 种方案？”",
+          "“你打算什么时候启动这件事？需不需要我提醒，还是你自己把控节奏？”"
+        ]
+      },
+      competence: {
+        label: "优先补电维度：🏆 自信底气电量（孩子当下最缺“我努努力真能做成”的正反馈）",
+        avoid: [
+          "“你看人家某某，怎么就能做到？”（横向比较会瞬间击穿自信底气）",
+          "“这么简单的题怎么又粗心错了？”（强化“我果然不行”的固定型归因）",
+          "“只要你认真一点，肯定能考好！”（空泛画饼，没有拆解出够得着的小台阶）"
+        ],
+        ask: [
+          "“虽然整体结果不太理想，但你觉得这次里哪一个小环节，其实比上次稳了一点？”",
+          "“如果把这块最难啃的骨头切小一半，你觉得哪一小块你其实有把握先拿下？”",
+          "“你刚才卡住时是怎么想到换那个方法的？这个思路还挺妙的。”"
+        ]
+      },
+      relatedness: {
+        label: "优先补电维度：💛 情绪安全感电量（孩子当下最缺“不急着讲道理、先听懂我”的港湾感）",
+        avoid: [
+          "“多大点事啊，至于这么难受吗？”（否定情绪，直接关闭沟通大门）",
+          "“我跟你说，你应该这样那样做……”（孩子想吐槽时，立刻上价值讲道理最劝退）",
+          "“先别管那些没用的，成绩搞上去再说。”（让孩子感觉“你们只爱我的分数，不爱我这个人”）"
+        ],
+        ask: [
+          "“听起来你今天真的挺委屈/挺累的——你现在是想单纯吐槽让我听听，还是想一起找办法？”",
+          "“你最近特别上头的那个兴趣/话题，能给我科普 5 分钟吗？我真挺好奇的。”",
+          "“这件事不管最后分数/结果怎么样，我都想先听听你自己真实的感受。”"
+        ]
+      }
+    };
+
+    const RATE_REPLIES = {
+      "太准了": "🎯 很高兴能读懂你的直觉！这些线索本来就藏在你平时的选择里，只是平时很少有人帮你把它们拼成一张地图。",
+      "有点像": "👀 很真实！每个人都是多面体，这张卡只照出了你当下最亮的两块拼图——保留你认同的，剩下的随手划掉就好。",
+      "猜偏了": "🤨 哈哈抓包成功！测评本来就只是镜子不是算命，说得不对的地方直接无视就好——如果觉得哪几题场景不够像你，也可以顺手告诉出题的大人帮我们改得更准。"
+    };
+
+    // State
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let userNickname = "探索者";
+    let userRating = "";
+    let latestSummaryBase = "";
+    let computedState = null;
+    let selectedPairIdx = 0;
+
+    const screens = {
+      welcome: document.getElementById("screen-welcome"),
+      quiz: document.getElementById("screen-quiz"),
+      result: document.getElementById("screen-result")
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      const val = document.getElementById("nickname").value.trim();
+      userNickname = val || "探索者";
+      currentIdx = 0;
+      userRating = "";
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen("quiz");
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    });
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+
+      const partText = q.part === "A"
+        ? `第一幕 · 优势通道 ${currentIdx + 1} / ${total}`
+        : q.part === "B"
+          ? `第二幕 · 能量密码 ${currentIdx + 1} / ${total}`
+          : `第三幕 · 点火开关 ${currentIdx + 1} / ${total}`;
+      document.getElementById("quiz-progress-label").textContent = partText;
+
+      const banner = document.getElementById("part-banner");
+      if (currentIdx === 12) {
+        banner.textContent = "⚡ 进入第二幕：能量与通关模式（没有标准答案，按第一直觉选就行）";
+        banner.style.display = "block";
+      } else if (currentIdx === 20) {
+        banner.textContent = "🔥 进入最后一幕：4 道题找到最能点亮你的专属点火开关！";
+        banner.style.display = "block";
+      } else {
+        banner.style.display = "none";
+      }
+
+      document.getElementById("q-number").textContent = `QUESTION ${String(currentIdx + 1).padStart(2, "0")}`;
+      document.getElementById("q-text").textContent = q.text;
+
+      const list = document.getElementById("options-list");
+      list.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn" + (answers[currentIdx] === idx ? " selected" : "");
+        btn.innerHTML = `<span class="opt-tag">${opt.tag}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        list.appendChild(btn);
+      });
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIdx] = optIdx;
+      const btns = document.querySelectorAll("#options-list .option-btn");
+      btns.forEach((b, i) => b.classList.toggle("selected", i === optIdx));
+
+      setTimeout(() => {
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx++;
+          renderQuestion();
+        } else {
+          computeAndRenderResults();
+          showScreen("result");
+        }
+      }, 200);
+    }
+
+    function computeAndRenderResults() {
+      const rawScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      const weightedScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      const dimClues = { R: [], I: [], A: [], S: [], E: [], C: [] };
+      const signals = { A_gap: 0, C_gap: 0, R_gap: 0, Burnout: 0, Growth: 0, fixedHint: 0, peerDriven: 0, selfSpark: 0 };
+      const motivScores = { challenge: 0, social: 0, contract: 0, curiosity: 0 };
+      let antiRedline = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const ansIdx = answers[idx];
+        if (ansIdx === null) return;
+        const opt = q.options[ansIdx];
+        if (q.part === "A") {
+          rawScores[opt.dim] += 1;
+          weightedScores[opt.dim] += q.tieWeight ? 1.1 : 1;
+          if (opt.clue) dimClues[opt.dim].push(opt.clue);
+        } else if (q.part === "B" && opt.effects) {
+          Object.entries(opt.effects).forEach(([k, v]) => {
+            signals[k] = (signals[k] || 0) + v;
+          });
+        } else if (q.part === "C" && opt.motiv) {
+          motivScores[opt.motiv] += q.tieWeight ? 1.1 : 1;
+          if (q.isAnti && opt.antiNote) antiRedline = opt.antiNote;
+        }
+      });
+
+      const ranked = [...DIM_ORDER].sort((a, b) => weightedScores[b] - weightedScores[a]);
+      const top1 = ranked[0];
+      const top2 = ranked[1];
+      const top3 = ranked[2];
+
+      // Dynamic active strengths: include top1 & top2, plus ANY dimension reaching >= 3 votes (clear preference/tie)
+      const activeStrengths = rawScores[top1] <= 2
+        ? [top1, top2, top3]
+        : ranked.filter((d, idx) => idx < 2 || rawScores[d] >= 3);
+
+      // Build tied archetype pairs (Option B: let teen freely switch when 3+ dims tie!)
+      const unlockedPairs = [];
+      const addPair = (a, b) => {
+        const key = [a, b].sort((x, y) => DIM_ORDER.indexOf(x) - DIM_ORDER.indexOf(y)).join("_");
+        if (!unlockedPairs.some(p => p.key === key)) {
+          unlockedPairs.push({ d1: a, d2: b, key });
+        }
+      };
+
+      const top1Score = rawScores[top1];
+      const top2Score = rawScores[top2];
+      if (top1Score === top2Score && top2Score === rawScores[top3]) {
+        // 3-way (or more) tie at #1: unlock all pairs among top 3
+        const tiedTop3 = ranked.slice(0, 3);
+        addPair(tiedTop3[0], tiedTop3[1]);
+        addPair(tiedTop3[0], tiedTop3[2]);
+        addPair(tiedTop3[1], tiedTop3[2]);
+      } else if (top2Score === rawScores[top3]) {
+        // Clear #1, tie at #2: pair #1 with each tied #2 (up to 3 pairs)
+        const tiedSeconds = ranked.slice(1).filter(d => rawScores[d] === top2Score).slice(0, 3);
+        tiedSeconds.forEach(d => addPair(top1, d));
+      } else {
+        addPair(top1, top2);
+      }
+
+      selectedPairIdx = 0;
+
+      // Render static parts (Radar, Bars, Reassurance, Evidence Chain, Reverse Rating reset)
+      renderRadar(rawScores);
+
+      const dimBars = document.getElementById("dim-bars");
+      dimBars.innerHTML = "";
+      ranked.forEach((d) => {
+        const score = rawScores[d];
+        const pct = Math.max(8, Math.round((score / 8) * 100));
+        const tierLabel = score >= 4 ? "主优势" : score === 3 ? "清晰偏好" : score === 2 ? "均衡" : "非首选";
+        const isStarred = activeStrengths.includes(d);
+        const item = document.createElement("div");
+        item.className = "dim-bar-item";
+        item.innerHTML = `
+          <div class="dim-bar-head">
+            <span>${isStarred ? "★ " : ""}${DIMS[d].name}</span>
+            <span style="color: ${DIMS[d].color}">${score}票 · ${tierLabel}</span>
+          </div>
+          <div class="dim-bar-track">
+            <div class="dim-bar-fill" style="width:${pct}%; background:${DIMS[d].color};"></div>
+          </div>
+        `;
+        dimBars.appendChild(item);
+      });
+
+      const lowDims = ranked.filter(d => rawScores[d] <= 1).map(d => `「${DIMS[d].name}」`);
+      const isBalanced = rawScores[top1] <= 2;
+      let noteHtml = "";
+      if (isBalanced) {
+        noteHtml += `<strong>🌈 多面均衡型提示：</strong>你的 6 维票数分布非常平均，说明你面对不同场景切换很灵活，不局限于单一通道；上面展示的是你直觉略胜一筹的组合。<br />`;
+      }
+      if (lowDims.length > 0) {
+        noteHtml += `<strong>💡 关于低分维度的小说明：</strong>本次测评重在帮你找出最先跳出来的优势通道。像 ${lowDims.slice(0, 2).join("、")} 这次得分偏低（0–1 票），<strong>完全不代表你没有这项能力</strong>，只是在 12 选 1 里你把票优先投给了更强的第一本能——它不是短板，更不需要刻意回避。`;
+      } else {
+        noteHtml += `<strong>💡 小说明：</strong>12 道题总票数固定，得分高低只反映你当下的优先本能排序，不代表任何维度“不行”或需要回避。`;
+      }
+      document.getElementById("score-reassurance").innerHTML = noteHtml;
+
+      const evidenceList = document.getElementById("evidence-list");
+      evidenceList.innerHTML = "";
+      activeStrengths.forEach((dim, idx) => {
+        const isTiedWithTop2 = idx >= 2 && rawScores[dim] === rawScores[top2];
+        const roleLabel = idx === 0
+          ? "核心优势线索"
+          : isTiedWithTop2
+            ? "并列核心优势线索"
+            : idx === 1
+              ? "协同核心线索"
+              : "清晰偏好线索";
+        const clues = dimClues[dim].slice(0, 3);
+        const clueHtml = clues.length
+          ? clues.map(c => `<span class="clue-chip">“${c}”</span>`).join("")
+          : `<span class="clue-chip">综合多项场景直觉倾向</span>`;
+
+        const card = document.createElement("div");
+        card.className = "evidence-card";
+        card.innerHTML = `
+          <div class="evidence-head">
+            <span class="evidence-badge" style="background:${DIMS[dim].color}">${DIMS[dim].name}</span>
+            <span style="font-size:12px; color:#8A90A0; font-weight:600;">${roleLabel}（命中 ${rawScores[dim]} 票）</span>
+          </div>
+          <div class="evidence-step clue">
+            <span class="step-k">你刚才的真实选择线索</span>
+            <div class="clue-chips">${clueHtml}</div>
+          </div>
+          <div class="evidence-step misread">
+            <span class="step-k">这种本能放在日常，容易被误解成</span>
+            <div>${DIMS[dim].shadowFrom}</div>
+          </div>
+          <div class="evidence-step power">
+            <span class="step-k">但其实它背后的底层超能力是</span>
+            <div class="power-highlight">${DIMS[dim].shadowTo}</div>
+          </div>
+        `;
+        evidenceList.appendChild(card);
+      });
+
+      // Reset reverse rating UI
+      document.querySelectorAll(".rate-btn").forEach(b => b.classList.remove("active"));
+      const rateReply = document.getElementById("rate-reply");
+      rateReply.style.display = "none";
+      rateReply.textContent = "";
+
+      // --- Parent Status Batteries (independent of tied archetype switch) ---
+      const autonomyBat = Math.max(18, Math.round(100 - (signals.A_gap / 6) * 80));
+      const competenceBat = Math.max(18, Math.round(100 - (signals.C_gap / 8) * 80));
+      const relatednessBat = Math.max(18, Math.round(100 - (signals.R_gap / 8) * 80));
+      const energyBat = Math.max(15, Math.round(100 - (signals.Burnout / 10) * 85));
+
+      const burnoutBanner = document.getElementById("burnout-banner");
+      if (signals.Burnout >= 6) {
+        burnoutBanner.classList.remove("hidden");
+        document.getElementById("burnout-desc").textContent =
+          `孩子在 3 道及以上投射题里流露出“先睡大觉/放空回血/不想看卷子”的明显疲惫信号（身心续航电量仅剩 ${energyBat}%）。现阶段请务必“先减负留白、允许发呆充电”，再谈优势激发与目标规划。`;
+      } else {
+        burnoutBanner.classList.add("hidden");
+      }
+
+      const sdtBatteries = [
+        {
+          key: "autonomy",
+          title: "🎛️ 掌控权电量（自己说了算的空间）",
+          shortName: "掌控权电量",
+          val: autonomyBat,
+          note: autonomyBat < 55
+            ? "偏红预警：孩子觉得生活学习被安排过多，容易用拖延、磨蹭或顶嘴来夺回主权。"
+            : "状态尚可：感觉拥有一定选择空间，重大小事继续保留拍板权。"
+        },
+        {
+          key: "competence",
+          title: "🏆 自信底气电量（“我能做成”的信心）",
+          shortName: "自信底气电量",
+          val: competenceBat,
+          note: competenceBat < 55
+            ? "偏红预警：在单一分数尺子下挫败感较重，容易怕输或逃避，急需在优势区体验小成功。"
+            : "状态尚可：对自己的能力有一定底气，继续多肯定具体方法与努力过程。"
+        },
+        {
+          key: "relatedness",
+          title: "💛 情绪安全感电量（被听懂、不被急着说教）",
+          shortName: "情绪安全感电量",
+          val: relatednessBat,
+          note: relatednessBat < 55
+            ? "偏红预警：孩子觉得家里更像考场而非港湾，渴望先被不带评判地听完吐槽。"
+            : "状态尚可：家庭情感联结较稳，保持每周不被打断的轻松闲聊时间。"
+        }
+      ];
+
+      const allBatteries = [
+        ...sdtBatteries,
+        {
+          key: "energy",
+          title: "🔋 身心续航电量（当下精力是否透支）",
+          shortName: "身心续航电量",
+          val: energyBat,
+          note: signals.Burnout >= 6
+            ? "偏红预警：纯属现实课业与心理压力过载，哪怕前 3 项不错，此刻也得先休息回血。"
+            : signals.Burnout >= 4
+              ? "轻度透支：属于常见学业疲惫反应，注意每周保留规律的纯放空与睡眠时间。"
+              : "续航较充沛：当前体力与心理带宽余量充足，有余力尝试新兴趣与探索。"
+        }
+      ];
+
+      const batWrap = document.getElementById("battery-container");
+      batWrap.innerHTML = "";
+      allBatteries.forEach((b) => {
+        const barColor = b.val < 50 ? "#E11D48" : b.val < 75 ? "#D98A16" : "#0F8B78";
+        const row = document.createElement("div");
+        row.className = "battery-row";
+        row.innerHTML = `
+          <div class="battery-head">
+            <span>${b.title}</span>
+            <span style="color:${barColor}">${b.val}%</span>
+          </div>
+          <div class="battery-track">
+            <div class="battery-fill" style="width:${b.val}%; background:${barColor};"></div>
+          </div>
+          <div class="battery-note">${b.note}</div>
+        `;
+        batWrap.appendChild(row);
+      });
+
+      const lowestSdt = [...sdtBatteries].sort((a, b) => a.val - b.val)[0];
+
+      let mindsetTitle = "整体心理能量较稳健，适合顺势探索优势";
+      let mindsetDesc = "三项心理需求电量均处于健康区间，面对挑战具备较好的过程归因与心理韧性，可以自然地顺着优势给 TA 搭台。";
+      if (signals.Burnout >= 6) {
+        mindsetTitle = "处于低电量耗竭防御状态";
+        mindsetDesc = "并不是不想变好，而是心理与精力带宽已被压力占满。先帮 TA 切出一块彻底不被评价的喘息时间，好奇心才会重新冒头。";
+      } else if (signals.fixedHint >= 2) {
+        mindsetTitle = "存在评价敏感 / 固定型归因倾向";
+        mindsetDesc = "受挫时容易怀疑“我天生不是这块料”或害怕他人眼光。日常反馈请刻意从“夸聪明/看结果”转向“夸策略/看微小进步”。";
+      } else if (lowestSdt.val < 55) {
+        mindsetTitle = `当前首要补电项：「${lowestSdt.shortName}」偏低（${lowestSdt.val}%）`;
+        mindsetDesc = `请结合下方「处方一：今晚沟通避雷 & 点亮提问卡」，先把这格电量补起来，孩子的内驱力会明显回升。`;
+      } else if (signals.Burnout >= 4) {
+        mindsetTitle = "心理底色稳健，但存在轻度学业疲惫";
+        mindsetDesc = "掌控权、自信底气与情绪安全感整体不错，但在个别情境下流露出想放空回血的疲劳感——日常保持节奏松弛、留足睡眠与发呆时间即可。";
+      }
+
+      const extraTags = [];
+      if (signals.selfSpark >= 2) extraTags.push("内在探索火苗很旺（只需少干涉）");
+      if (signals.peerDriven >= 2) extraTags.push("强同伴联结驱动（适合找合拍搭子共学）");
+
+      document.getElementById("mindset-summary").innerHTML = `
+        <div class="flip-from">思维与动力底色判断</div>
+        <div class="flip-to">${mindsetTitle}</div>
+        <div style="font-size:13px; color:#5A6070; margin-top:4px;">${mindsetDesc}${extraTags.length ? " · 附加观察：" + extraTags.join("；") + "。" : ""}</div>
+      `;
+
+      const motivRanked = Object.keys(motivScores).sort((a, b) => motivScores[b] - motivScores[a]);
+      const primaryMotivKey = motivRanked[0];
+      const secondaryMotivKey = motivRanked[1];
+      const primaryMotiv = MOTIV_PROFILES[primaryMotivKey];
+      const hasSecondaryMotiv = motivScores[secondaryMotivKey] >= 1;
+
+      let paceBadgeClass = "green";
+      let paceBadgeText = "🟢 顺势加速";
+      let paceTitle = "状态稳健，可以顺势踩油门激发";
+      let paceBody = "当前心理营养与精力余裕度都比较健康，非常适合顺着 TA 的主天赋和核心点火器，给一个跳一跳够得着的新目标或小项目。";
+      if (signals.Burnout >= 6) {
+        paceBadgeClass = "red";
+        paceBadgeText = "🛑 先松油门";
+        paceTitle = "先充电减负，暂缓任何额外加码激励";
+        paceBody = "孩子当前身心续航电量偏低，此时强行讲激励技巧容易被感知为施压。先保住睡眠与无评价放空时间，等状态回暖再启动下方点火策略。";
+      } else if (lowestSdt.val < 55 || signals.fixedHint >= 2) {
+        paceBadgeClass = "amber";
+        paceBadgeText = "🟡 轻踩油门";
+        paceTitle = "先补齐最低心理电量，再温和推进";
+        paceBody = `当前存在局部压力（${lowestSdt.val < 55 ? lowestSdt.shortName + "偏低" : "受挫评价敏感"}），建议先用下方「处方一」的沟通提问卡稳住关系安全感，再用低压力方式顺着点火器轻轻助推。`;
+      } else if (signals.Burnout >= 4) {
+        paceBadgeClass = "green";
+        paceBadgeText = "🟢 稳中带松";
+        paceTitle = "状态整体稳健，可边留白边顺势激发";
+        paceBody = "三项心理营养在线，仅存在轻度学业疲惫。保持每周固定放空回血时间的同时，可以直接用下方专属点火器激发主动性。";
+      }
+
+      document.getElementById("parent-translation").innerHTML = activeStrengths
+        .map((dim, idx) => {
+          const isTied = idx >= 2 && rawScores[dim] === rawScores[top2];
+          const tag = idx === 0 ? "核心天赋" : isTied ? "并列核心天赋" : idx === 1 ? "协同核心天赋" : "清晰偏好天赋";
+          const pClue = dimClues[dim][0] ? `（测评倾向：${dimClues[dim][0]}）` : "";
+          return `
+            <div class="flip-box">
+              <div class="flip-from">${tag} · ${DIMS[dim].name}（${rawScores[dim]}票）${pClue}</div>
+              <div class="flip-to">常被误解：${DIMS[dim].shadowFrom} → 底层潜能：${DIMS[dim].shadowTo}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Save computed state for seamless Option B archetype switching (including lowestSdt for 3D personalized scripts)
+      computedState = {
+        rawScores, ranked, activeStrengths, unlockedPairs,
+        autonomyBat, competenceBat, relatednessBat, energyBat, lowestSdt,
+        paceBadgeClass, paceBadgeText, paceTitle, paceBody,
+        primaryMotiv, secondaryMotivKey, hasSecondaryMotiv, antiRedline
+      };
+
+      renderSelectedArchetype(0);
+      switchResultTab("teen");
+    }
+
+    function renderSelectedArchetype(pairIdx) {
+      if (!computedState) return;
+      selectedPairIdx = pairIdx;
+      const {
+        rawScores, ranked, activeStrengths, unlockedPairs,
+        autonomyBat, competenceBat, relatednessBat, energyBat, lowestSdt,
+        paceBadgeClass, paceBadgeText, paceTitle, paceBody,
+        primaryMotiv, secondaryMotivKey, hasSecondaryMotiv, antiRedline
+      } = computedState;
+
+      const pair = unlockedPairs[pairIdx];
+      const d1 = pair.d1;
+      const d2 = pair.d2;
+      const thirdDim = ranked.find(d => d !== d1 && d !== d2);
+      const arch = ARCHETYPES[pair.key];
+      const comboNameText = `${DIMS[d1].name} × ${DIMS[d2].name}`;
+
+      // 1. Hero Archetype Card (1-to-1 synced with selected pair)
+      document.getElementById("res-user-title").textContent = `${userNickname}的未来角色原型卡`;
+      document.getElementById("res-combo-badge").textContent = `${DIMS[d1].short} × ${DIMS[d2].short}`;
+      document.getElementById("res-archetype-name").textContent = arch.name;
+      document.getElementById("res-archetype-power").textContent = arch.power;
+      document.getElementById("slot-top1").textContent = DIMS[d1].name;
+      document.getElementById("slot-top2").textContent = DIMS[d2].name;
+
+      const thirdIsTied = rawScores[thirdDim] === rawScores[d2] || rawScores[thirdDim] >= 3;
+      document.getElementById("slot-top3-label").textContent = thirdIsTied ? "并列核心天赋" : "待解锁潜力槽";
+      document.getElementById("slot-top3").textContent = DIMS[thirdDim].name;
+
+      // Tie switcher bar (Option B)
+      const tieWrap = document.getElementById("tie-switcher");
+      if (unlockedPairs.length > 1) {
+        tieWrap.classList.remove("hidden");
+        const tiedNames = activeStrengths.map(d => DIMS[d].name).join(" / ");
+        document.getElementById("tie-switcher-label").textContent =
+          `⚡ 你的「${tiedNames}」票数并列，同时解锁了 ${unlockedPairs.length} 个隐藏原型（点一下自由切换查看）：`;
+        const pills = document.getElementById("tie-pills");
+        pills.innerHTML = "";
+        unlockedPairs.forEach((p, idx) => {
+          const a = ARCHETYPES[p.key];
+          const btn = document.createElement("button");
+          btn.className = "tie-pill" + (idx === pairIdx ? " active" : "");
+          btn.textContent = `${a.name}（${DIMS[p.d1].name}×${DIMS[p.d2].name}）`;
+          btn.addEventListener("click", () => renderSelectedArchetype(idx));
+          pills.appendChild(btn);
+        });
+      } else {
+        tieWrap.classList.add("hidden");
+      }
+
+      // 2. Stage Card (100% consistent naming with Hero Archetype Card!)
+      document.getElementById("stage-card-title").textContent = `🌌 【${arch.name}】的天赋舞台：从现在到未来`;
+      document.getElementById("stage-card-desc").textContent =
+        `以下舞台由你的「${comboNameText}」双核心组合生成——先看初高中现在就能试的近景，再看远景酷领域：`;
+      document.getElementById("near-stage-label").textContent =
+        `🎯 初高中近景舞台（${arch.name} · ${comboNameText}）`;
+      document.getElementById("future-stage-label").textContent =
+        `🚀 未来酷领域（${arch.name} · ${comboNameText}）`;
+
+      document.getElementById("near-stages").innerHTML = arch.nearStages
+        .map(s => `<span class="field-tag near">● ${s}</span>`)
+        .join("");
+
+      document.getElementById("cool-fields").innerHTML = arch.coolFields
+        .map(f => `<span class="field-tag">✦ ${f}</span>`)
+        .join("");
+
+      // Other tied/high-vote strengths not in the currently viewed pair
+      const otherActive = activeStrengths.filter(d => d !== d1 && d !== d2);
+      const bonusBlock = document.getElementById("bonus-stage-block");
+      if (otherActive.length > 0) {
+        bonusBlock.classList.remove("hidden");
+        document.getElementById("bonus-stage-label").textContent =
+          unlockedPairs.length > 1
+            ? "⚡ 同票并列核心天赋（也可在顶部角色卡一键切换它的组合原型）"
+            : "⚡ 另一项高票核心天赋专属舞台";
+        document.getElementById("dim-demo-list").innerHTML = otherActive
+          .map(dim => `
+            <div class="dim-demo-item" style="border-left-color:${DIMS[dim].color}">
+              <div class="dim-demo-title">
+                <span style="color:${DIMS[dim].color}">并列核心 · ${DIMS[dim].name}（同为 ${rawScores[dim]} 票）</span>
+              </div>
+              <div class="dim-demo-row"><strong>初高中近景可试：</strong>${DIMS[dim].nearDemo}</div>
+              <div class="dim-demo-row"><strong>未来远景方向：</strong>${DIMS[dim].futureDemo}</div>
+            </div>
+          `)
+          .join("");
+      } else {
+        bonusBlock.classList.add("hidden");
+      }
+
+      document.getElementById("easter-eggs").innerHTML = arch.easterEggs
+        .map((egg, i) => `
+          <div class="egg-box">
+            <div class="egg-title">彩蛋 0${i + 1} · ${arch.name}专属零压力灵感</div>
+            <div>${egg}</div>
+          </div>
+        `)
+        .join("");
+
+      // 3. Sync Parent View Executive Summary + Motivation Diagnosis + 2-Part Prescription
+      document.getElementById("exec-pace").textContent = paceBadgeText;
+      document.getElementById("exec-motiv").textContent = primaryMotiv.name;
+      document.getElementById("exec-arch").textContent = arch.name;
+      document.getElementById("exec-oneliner").textContent =
+        `核心策略：${paceTitle}；平时顺着 TA 的「${primaryMotiv.name}（${primaryMotiv.short}）」点火，再把舞台搭在「${comboNameText}」上。`;
+
+      document.getElementById("motiv-diagnosis").innerHTML = `
+        <div class="playbook-step">
+          <div class="pb-head">
+            <span class="pb-step-num">核心自驱引擎诊断</span>
+            <span class="pb-badge blue">${primaryMotiv.name}</span>
+          </div>
+          <div class="pb-title">${primaryMotiv.short}${hasSecondaryMotiv ? ` · 辅助吃「${MOTIV_PROFILES[secondaryMotivKey].name}」` : ""}</div>
+          <div class="pb-body" style="margin-bottom:6px;"><strong>底层逻辑：</strong>${primaryMotiv.desc}</div>
+          <div class="pb-body"><strong>日常典型表现：</strong>${primaryMotiv.dailySign}</div>
+          ${antiRedline ? `<div class="pb-redline"><strong>⚠️ 孩子亲选的一秒熄火红线：</strong>${antiRedline}。</div>` : ""}
+        </div>
+        <div class="playbook-step" style="background:#FAF8F5;">
+          <div class="pb-head">
+            <span class="pb-step-num">结合「诊断一」的油门节奏建议</span>
+            <span class="pb-badge ${paceBadgeClass}">${paceBadgeText}</span>
+          </div>
+          <div class="pb-title">${paceTitle}</div>
+          <div class="pb-body">${paceBody}</div>
+        </div>
+      `;
+
+      // Prescription 1: 3D-Personalized Communication Card (Lowest Battery × Primary Strength × Motivation Switch)
+      const scriptPack = PARENT_SCRIPTS[lowestSdt.key];
+      document.getElementById("comm-focus-desc").textContent =
+        `三维定制组合：补「${lowestSdt.shortName}」× 护「${DIMS[d1].name}」× 顺「${primaryMotiv.name}」`;
+
+      const personalizedAvoid = [
+        `<strong>【补${lowestSdt.shortName}】</strong>${scriptPack.avoid[0]}`,
+        `<strong>【护${DIMS[d1].name}】</strong>${DIMS[d1].parentAvoid}`,
+        `<strong>【避${primaryMotiv.name}雷区】</strong>${primaryMotiv.avoidLine}`
+      ];
+      const personalizedAsk = [
+        `<strong>【补${lowestSdt.shortName}】</strong>${scriptPack.ask[0]}`,
+        `<strong>【点亮${DIMS[d1].name}】</strong>${DIMS[d1].parentAsk}`,
+        `<strong>【启动${primaryMotiv.name}】</strong>${primaryMotiv.askLine}`
+      ];
+      document.getElementById("avoid-list").innerHTML = personalizedAvoid.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("ask-list").innerHTML = personalizedAsk.map(s => `<li>${s}</li>`).join("");
+
+      // Prescription 2: Unified Action & Staging Checklist (no duplication!)
+      const perStrengthParentItems = activeStrengths
+        .map((dim, idx) => `<li><strong>${idx === 0 ? "核心天赋" : "并列/协同天赋"}资源搭台（${DIMS[dim].name}）</strong>：${DIMS[dim].parentTry}</li>`)
+        .join("");
+
+      document.getElementById("family-actions").innerHTML = `
+        <li><strong>自驱点火打法 1（${primaryMotiv.name}）</strong>：${primaryMotiv.actions[0]}</li>
+        <li><strong>自驱点火打法 2（${primaryMotiv.name}）</strong>：${primaryMotiv.actions[1]}</li>
+        <li><strong>专属暗中搭台（${arch.name} · ${comboNameText}）</strong>：${arch.parentStage}</li>
+        ${perStrengthParentItems}
+        <li><strong>把角色卡当平等聊天道具</strong>：不要拿家长版结果去教育孩子，而是轻松问一句：“你觉得这张【${arch.name}】卡片，哪一条说得最准，哪一条纯属瞎猜？”</li>
+      `;
+
+      latestSummaryBase = [
+        `【${userNickname}的未来角色原型卡】`,
+        `当前角色原型：${arch.name}（${comboNameText}）`,
+        unlockedPairs.length > 1 ? `并列解锁原型：${unlockedPairs.map(p => ARCHETYPES[p.key].name).join(" / ")}` : `待解锁潜力槽：${DIMS[thirdDim].name}`,
+        `超能力：${arch.power}`,
+        `初高中近景舞台：${arch.nearStages.join(" / ")}`,
+        `未来酷领域：${arch.coolFields.join(" / ")}`,
+        `---`,
+        `【家长版速览】掌控权 ${autonomyBat}% / 自信底气 ${competenceBat}% / 情绪安全感 ${relatednessBat}% / 身心续航 ${energyBat}% | 节奏建议：${paceBadgeText} | 核心点火器：${primaryMotiv.name}`
+      ].join("\n");
+    }
+
+    function renderRadar(scores) {
+      const svg = document.getElementById("radar-svg");
+      const cx = 150, cy = 132, maxR = 88;
+      const levels = [0.25, 0.5, 0.75, 1];
+      let html = "";
+
+      levels.forEach(lvl => {
+        const pts = DIM_ORDER.map((_, i) => {
+          const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+          return `${(cx + Math.cos(angle) * maxR * lvl).toFixed(1)},${(cy + Math.sin(angle) * maxR * lvl).toFixed(1)}`;
+        }).join(" ");
+        html += `<polygon points="${pts}" fill="none" stroke="#E5DFD5" stroke-width="1" />`;
+      });
+
+      DIM_ORDER.forEach((d, i) => {
+        const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+        const x2 = cx + Math.cos(angle) * maxR;
+        const y2 = cy + Math.sin(angle) * maxR;
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#E5DFD5" stroke-width="1" />`;
+
+        const lx = cx + Math.cos(angle) * (maxR + 24);
+        const ly = cy + Math.sin(angle) * (maxR + 18) + 4;
+        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4B5563">${DIMS[d].short}</text>`;
+      });
+
+      const dataPts = DIM_ORDER.map((d, i) => {
+        const ratio = Math.max(0.18, scores[d] / 8);
+        const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+        return `${(cx + Math.cos(angle) * maxR * ratio).toFixed(1)},${(cy + Math.sin(angle) * maxR * ratio).toFixed(1)}`;
+      }).join(" ");
+
+      html += `<polygon points="${dataPts}" fill="rgba(45, 91, 255, 0.18)" stroke="#2D5BFF" stroke-width="2.2" />`;
+
+      DIM_ORDER.forEach((d, i) => {
+        const ratio = Math.max(0.18, scores[d] / 8);
+        const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+        const dx = cx + Math.cos(angle) * maxR * ratio;
+        const dy = cy + Math.sin(angle) * maxR * ratio;
+        html += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="${DIMS[d].color}" stroke="#FFFFFF" stroke-width="1.5" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function switchResultTab(tab) {
+      const isTeen = tab === "teen";
+      document.getElementById("tab-teen").classList.toggle("active", isTeen);
+      document.getElementById("tab-parent").classList.toggle("active", !isTeen);
+      document.getElementById("view-teen").classList.toggle("hidden", !isTeen);
+      document.getElementById("view-parent").classList.toggle("hidden", isTeen);
+    }
+
+    document.getElementById("tab-teen").addEventListener("click", () => switchResultTab("teen"));
+    document.getElementById("tab-parent").addEventListener("click", () => switchResultTab("parent"));
+
+    document.getElementById("btn-go-parent").addEventListener("click", () => {
+      switchResultTab("parent");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-go-teen").addEventListener("click", () => {
+      switchResultTab("teen");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rate-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        userRating = btn.dataset.rate;
+        const reply = document.getElementById("rate-reply");
+        reply.textContent = RATE_REPLIES[userRating];
+        reply.style.display = "block";
+      });
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const fullText = userRating
+        ? `${latestSummaryBase}\n孩子对准度的评价：${userRating}`
+        : latestSummaryBase;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("已复制结果摘要到剪贴板");
+      } catch {
+        showToast("复制失败，可直接截图保存");
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      showScreen("welcome");
+    });
+  </script>
+</body>
+</html>
